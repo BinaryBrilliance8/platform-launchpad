@@ -1,0 +1,82 @@
+# HELP gateway_requests_total HTTP outcomes
+# TYPE gateway_requests_total counter
+gateway_requests_total{status="401"} 1.0
+gateway_requests_total{status="200"} 2007.0
+# HELP gateway_requests_created HTTP outcomes
+# TYPE gateway_requests_created gauge
+gateway_requests_created{status="401"} 1.7971943445522711e+09
+gateway_requests_created{status="200"} 1.79719434456537e+09
+# HELP gateway_cache_total Cache decisions
+# TYPE gateway_cache_total counter
+gateway_cache_total{result="miss"} 2.0
+gateway_cache_total{result="semantic"} 1.0
+gateway_cache_total{result="exact"} 701.0
+gateway_cache_total{result="bypass"} 1303.0
+# HELP gateway_cache_created Cache decisions
+# TYPE gateway_cache_created gauge
+gateway_cache_created{result="miss"} 1.797194344559849e+09
+gateway_cache_created{result="semantic"} 1.797194344571049e+09
+gateway_cache_created{result="exact"} 1.7971943445722291e+09
+gateway_cache_created{result="bypass"} 1.797194344573072e+09
+# HELP gateway_attempts_total Provider outcomes
+# TYPE gateway_attempts_total counter
+gateway_attempts_total{result="success",route="economy"} 1303.0
+gateway_attempts_total{result="failed",route="economy"} 2.0
+gateway_attempts_total{result="success",route="quality"} 1.0
+gateway_attempts_total{result="failed",route="quality"} 1.0
+# HELP gateway_attempts_created Provider outcomes
+# TYPE gateway_attempts_created gauge
+gateway_attempts_created{result="success",route="economy"} 1.797194344568079e+09
+gateway_attempts_created{result="failed",route="economy"} 1.797194344573976e+09
+gateway_attempts_created{result="success",route="quality"} 1.79719434460029e+09
+gateway_attempts_created{result="failed",route="quality"} 1.797194344604928e+09
+# HELP gateway_first_event_seconds Until first downstream event
+# TYPE gateway_first_event_seconds histogram
+gateway_first_event_seconds_bucket{le="0.005",route="economy"} 911.0
+gateway_first_event_seconds_bucket{le="0.01",route="economy"} 1437.0
+gateway_first_event_seconds_bucket{le="0.025",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="0.05",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="0.075",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="0.1",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="0.25",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="0.5",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="0.75",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="1.0",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="2.5",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="5.0",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="7.5",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="10.0",route="economy"} 2005.0
+gateway_first_event_seconds_bucket{le="+Inf",route="economy"} 2005.0
+gateway_first_event_seconds_count{route="economy"} 2005.0
+gateway_first_event_seconds_sum{route="economy"} 12.505960048147244
+gateway_first_event_seconds_bucket{le="0.005",route="quality"} 1.0
+gateway_first_event_seconds_bucket{le="0.01",route="quality"} 1.0
+gateway_first_event_seconds_bucket{le="0.025",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="0.05",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="0.075",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="0.1",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="0.25",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="0.5",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="0.75",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="1.0",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="2.5",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="5.0",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="7.5",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="10.0",route="quality"} 2.0
+gateway_first_event_seconds_bucket{le="+Inf",route="quality"} 2.0
+gateway_first_event_seconds_count{route="quality"} 2.0
+gateway_first_event_seconds_sum{route="quality"} 0.027430000001913868
+# HELP gateway_first_event_seconds_created Until first downstream event
+# TYPE gateway_first_event_seconds_created gauge
+gateway_first_event_seconds_created{route="economy"} 1.797194344565428e+09
+gateway_first_event_seconds_created{route="quality"} 1.797194344597703e+09
+# HELP gateway_modeled_usd_total Completed text usage at configured prices
+# TYPE gateway_modeled_usd_total counter
+gateway_modeled_usd_total{kind="generated"} 0.036596000000000274
+gateway_modeled_usd_total{kind="avoided"} 0.019656000000000125
+# HELP gateway_modeled_usd_created Completed text usage at configured prices
+# TYPE gateway_modeled_usd_created gauge
+gateway_modeled_usd_created{kind="generated"} 1.797194344568084e+09
+gateway_modeled_usd_created{kind="avoided"} 1.797194344571052e+09
+# HELP gateway_dependency_errors_total Dependency failures
+# TYPE gateway_dependency_errors_total counter

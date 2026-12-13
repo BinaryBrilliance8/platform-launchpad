@@ -1,0 +1,80 @@
+name: inference-gateway
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  provider:
+    build: .
+    command: ["python","-m","uvicorn","proof.fixture:app","--host","0.0.0.0","--port","8111","--no-access-log"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://127.0.0.1:8111/healthz',timeout=1)"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  gateway:
+    build: .
+    environment:
+      GATEWAY_KEYS: "${GATEWAY_KEY:-local-fixture-only-rotate-me-before-use}"
+      REDIS_URL: redis://redis:6379/0
+      UPSTREAM_URL: "${UPSTREAM_URL:-http://provider:8111/v1}"
+      UPSTREAM_KEY: "${UPSTREAM_KEY:-}"
+      ECONOMY_MODEL: "${ECONOMY_MODEL:-fixture-small}"
+      QUALITY_MODEL: "${QUALITY_MODEL:-fixture-large}"
+      EMBEDDING_MODEL: "${EMBEDDING_MODEL-fixture-embed}"
+      ECONOMY_INPUT_USD_M: "${ECONOMY_INPUT_USD_M:-0.5}"
+      ECONOMY_OUTPUT_USD_M: "${ECONOMY_OUTPUT_USD_M:-1.5}"
+      QUALITY_INPUT_USD_M: "${QUALITY_INPUT_USD_M:-2}"
+      QUALITY_OUTPUT_USD_M: "${QUALITY_OUTPUT_USD_M:-6}"
+      RATE: "${RATE:-10}"
+      BURST: "${BURST:-24}"
+    ports: ["127.0.0.1:8086:8080"]
+    depends_on:
+      redis: {condition: service_healthy}
+      provider: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz',timeout=1)"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports: ["127.0.0.1:9096:9090"]
+    volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    environment:
+      SCRAPE_KEY: "${GATEWAY_KEY:-local-fixture-only-rotate-me-before-use}"
+    entrypoint: ["/bin/sh","-ec"]
+    command:
+      - |
+        umask 077
+        printf '%s' "$$SCRAPE_KEY" > /tmp/token
+        exec /bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus
+    depends_on:
+      gateway: {condition: service_healthy}
+  grafana:
+    image: grafana/grafana:12.1.0
+    ports: ["127.0.0.1:3006:3000"]
+    volumes:
+      - ./monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/dashboards:/var/lib/grafana/dashboards:ro
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    depends_on: [prometheus]
+  load:
+    image: grafana/k6:1.3.0
+    profiles: [load]
+    volumes: ["./proof:/bench:ro"]
+    command: ["run","--no-usage-report","/bench/load.js"]
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      GATEWAY_KEY: "${GATEWAY_KEY:-local-fixture-only-rotate-me-before-use}"
+    depends_on:
+      gateway: {condition: service_healthy}

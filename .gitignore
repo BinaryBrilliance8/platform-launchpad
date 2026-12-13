@@ -1,0 +1,16 @@
+.env
+.env.*
+.DS_Store
+*.log
+*.sqlite*
+*.token
+*.pem
+__pycache__/
+*.pyc
+node_modules/
+.next/
+dist/
+work/
+results/local/
+results/ci/
+.tools/

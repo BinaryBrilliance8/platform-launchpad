@@ -1,0 +1,8 @@
+**
+!requirements.txt
+!edge/
+!edge/*.py
+!proof/
+!proof/*.py
+!proof/load.js
+**/__pycache__
