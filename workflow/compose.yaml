@@ -1,0 +1,63 @@
+x-server: &server
+  build: .
+  depends_on:
+    db:
+      condition: service_healthy
+  environment: &env
+    DATABASE_URL: postgres://flow:flow-local@db:5432/flow?sslmode=disable
+    LEASE_MS: "5000"
+  restart: unless-stopped
+  init: true
+  read_only: true
+  stop_grace_period: 25s
+  pids_limit: 96
+  mem_limit: 256m
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: flow
+      POSTGRES_USER: flow
+      POSTGRES_PASSWORD: flow-local
+    volumes:
+      - flowdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flow -d flow"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  api:
+    <<: *server
+    environment:
+      <<: *env
+      ADDR: "0.0.0.0:8091"
+      API_TOKEN: "${API_TOKEN:-flowline-local-development-only-000001}"
+    ports:
+      - "127.0.0.1:8091:8091"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8091/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  worker:
+    <<: *server
+    command: ["worker"]
+  verify:
+    profiles: ["proof"]
+    build:
+      context: .
+      target: verify
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *env
+      JOBS: "${JOBS:-1000}"
+    volumes:
+      - ./results:/src/results
+    init: true
+volumes:
+  flowdata:

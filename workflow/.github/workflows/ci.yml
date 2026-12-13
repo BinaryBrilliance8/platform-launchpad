@@ -1,0 +1,22 @@
+name: Flowline
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker compose up --build --wait --scale worker=2
+      - run: sh proof/example.sh
+      - run: JOBS=256 docker compose --profile proof run --build --rm verify
+      - if: always()
+        run: docker compose down --volumes
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flowline-proof
+          path: results/
