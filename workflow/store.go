@@ -68,6 +68,16 @@ func Open(ctx context.Context, url, namespace string, lease time.Duration) (*Sto
 		if _, err := tx.Exec(ctx, "SELECT pg_advisory_xact_lock(723415381)"); err != nil {
 			return err
 		}
+		// CREATE INDEX IF NOT EXISTS still takes a table lock on PostgreSQL.
+		// Never run bootstrap DDL against an already initialized, live queue.
+		var initialized bool
+		if err := tx.QueryRow(ctx, "SELECT to_regclass($1) IS NOT NULL",
+			pgx.Identifier{namespace, "flow_schema_v1"}.Sanitize()).Scan(&initialized); err != nil {
+			return err
+		}
+		if initialized {
+			return nil
+		}
 		if _, err := tx.Exec(ctx, "CREATE SCHEMA IF NOT EXISTS "+pgx.Identifier{namespace}.Sanitize()); err != nil {
 			return err
 		}

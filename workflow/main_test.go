@@ -234,3 +234,20 @@ func TestBackoffAndDLQ(t *testing.T) {
 		t.Fatal("claimed blocked child")
 	}
 }
+
+func TestJoinWhileProducerHoldsLocks(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	tx, err := s.db.Begin(ctx)
+	must(t, err)
+	defer tx.Rollback(ctx)
+	var ns string
+	must(t, tx.QueryRow(ctx, "SELECT current_schema()").Scan(&ns))
+	_, err = tx.Exec(ctx, "LOCK TABLE workflows, steps IN ROW EXCLUSIVE MODE")
+	must(t, err)
+	deadline, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
+	joined, err := Open(deadline, os.Getenv("DATABASE_URL"), ns, 3*time.Second)
+	must(t, err)
+	joined.db.Close()
+}

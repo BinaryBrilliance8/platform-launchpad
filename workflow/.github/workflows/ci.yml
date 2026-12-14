@@ -12,11 +12,11 @@ jobs:
           persist-credentials: false
       - run: docker compose up --build --wait --scale worker=2
       - run: sh proof/example.sh
-      - run: JOBS=256 docker compose --profile proof run --build --rm verify
+      - run: mkdir -p results && rm -f results/benchmark.json results/tests.log
+      - run: JOBS=1000 docker compose --profile proof run --build --rm verify
       - if: always()
         run: docker compose down --volumes
-      - if: always()
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: flowline-proof
           path: results/

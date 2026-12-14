@@ -42,3 +42,7 @@ CREATE TABLE IF NOT EXISTS receipts (
     workflow_id bigint PRIMARY KEY REFERENCES workflows(id),
     value text NOT NULL
 );
+
+-- Created atomically with the rest of v1. Readers never see a partial migration.
+CREATE TABLE flow_schema_v1 (installed_at timestamptz NOT NULL DEFAULT clock_timestamp());
+INSERT INTO flow_schema_v1 DEFAULT VALUES;

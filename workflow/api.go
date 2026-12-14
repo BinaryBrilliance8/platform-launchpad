@@ -5,7 +5,9 @@ import (
 	"crypto/subtle"
 	"encoding/json"
 	"errors"
+	"github.com/jackc/pgx/v5/pgconn"
 	"io"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -135,6 +137,12 @@ func (s *Store) Handler(token string) http.Handler {
 			reject(w, 400, "invalid workflow or idempotency key")
 			return
 		case err != nil:
+			var dbErr *pgconn.PgError
+			if errors.As(err, &dbErr) {
+				log.Printf("admission unavailable sqlstate=%s", dbErr.Code)
+			} else {
+				log.Printf("admission unavailable type=%T", err)
+			}
 			reject(w, 503, "unknown outcome, retry same idempotency key")
 			return
 		}
