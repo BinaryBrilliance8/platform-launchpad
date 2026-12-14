@@ -27,6 +27,43 @@ class PausedBody(httpx.AsyncByteStream):
 
 
 class LifetimeTests(unittest.IsolatedAsyncioTestCase):
+    async def test_blocked_downstream_cannot_pin_slot_after_deadline(self):
+        upstream = PausedBody()
+
+        async def transport(req):
+            return httpx.Response(200, headers={"content-type":"text/event-stream"}, stream=upstream)
+
+        cfg = Settings(keys=(KEY,), first_timeout=.05, total_timeout=.1, max_inflight=1)
+        store = Memory()
+        app = create(cfg, store, httpx.MockTransport(transport))
+        events = asyncio.Queue()
+        scope = {"type":"http","method":"POST","path":PATH,"root_path":"","scheme":"http",
+                 "query_string":b"","http_version":"1.1","headers":[
+                 (b"authorization",b"Bearer "+KEY.encode()),(b"content-type",b"application/json"),
+                 (b"x-cache-mode",b"exact")]}
+        stalled = asyncio.Event()
+        frames = []
+
+        async def blocked(message):
+            if message["type"] == "http.response.body":
+                frames.append(message["body"])
+                await stalled.wait()
+
+        async with app.router.lifespan_context(app):
+            events.put_nowait({"type":"http.request","body":json.dumps(query("hello")).encode()})
+            await asyncio.wait_for(app(dict(scope),events.get,blocked),2)
+            self.assertTrue(upstream.closed)
+            self.assertEqual(len(frames),2)
+            self.assertIn(b"partial",frames[0])
+            self.assertIn(b"stream_interrupted",frames[1])
+            self.assertFalse(store.data)
+            # A second request reaches validation instead of being rejected
+            # at the one-slot capacity gate.
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),
+                                         base_url="http://local.invalid") as client:
+                response = await client.post(PATH,json={},headers={"Authorization":"Bearer "+KEY})
+                self.assertEqual(response.status_code,400)
+
     async def test_disconnect_closes_provider_and_releases_slot(self):
         upstream = PausedBody()
         calls = []

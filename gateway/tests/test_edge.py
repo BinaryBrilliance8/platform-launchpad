@@ -44,12 +44,15 @@ class ProtocolTests(TestCase):
         self.memory=Memory()
         self.upstream=[]
         self.fail=None
+        self.bad_delta=None
         self.cfg=Settings(keys=(KEY,SECOND),embed_model="local",failures=2)
         self.client=self.enterContext(TestClient(create(self.cfg,self.memory,httpx.MockTransport(self.send))))
 
     def send(self, request):
         self.assertNotIn("authorization",request.headers)
         if request.url.path.endswith("embeddings"):
+            if self.fail=="deep_embedding":
+                return httpx.Response(200,content=b"["*4000 + b"0" + b"]"*4000)
             return httpx.Response(200,json={"data":[{"embedding":[.8,.6]}]})
         data=json.loads(request.content)
         self.upstream.append(data["model"])
@@ -58,6 +61,8 @@ class ProtocolTests(TestCase):
         if self.fail=="reject":
             return httpx.Response(400)
         content=b'data: {"choices":[{"delta":{"content":"ok"},"finish_reason":null}]}\n\n'
+        if self.bad_delta is not None:
+            content+=b'data: {"choices":[{"delta":'+self.bad_delta+b'}]}\n\n'
         if self.fail!="cut":
             content+=b'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n'
         return httpx.Response(200,content=content,headers={"content-type":"text/event-stream"})
@@ -110,6 +115,32 @@ class ProtocolTests(TestCase):
         self.assertNotIn("[DONE]",r.text)
         self.assertEqual(len(self.upstream),1)
         self.assertFalse(self.memory.data)
+
+    def test_malformed_delta_after_prefix_never_looks_complete_or_caches(self):
+        cases = (b'{"content":false}', b'{"content":0}', b'{"content":[]}',
+                 b'{"content":{}}', b'{"role":"user"}', b'{"refusal":false}',
+                 b'{"content":"a","content":"b"}')
+        for count, delta in enumerate(cases, 1):
+            with self.subTest(delta=delta):
+                self.bad_delta=delta
+                # Each case needs a fresh breaker after the protocol error.
+                with TestClient(create(self.cfg,self.memory,httpx.MockTransport(self.send))) as client:
+                    response=client.post(PATH,headers={**HEADERS,"X-Cache-Mode":"exact"},json=query("a"))
+                self.assertEqual(response.status_code,200)
+                self.assertIn('"content":"ok"',response.text)
+                self.assertIn("stream_interrupted",response.text)
+                self.assertNotIn("[DONE]",response.text)
+                self.assertEqual(len(self.upstream),count)
+                self.assertFalse(self.memory.data)
+
+    def test_bad_embedding_falls_through_to_chat(self):
+        self.fail="deep_embedding"
+        response=self.post(mode="semantic")
+        self.assertEqual(response.status_code,200)
+        self.assertIn("[DONE]",response.text)
+        self.assertEqual(len(self.upstream),1)
+        self.assertEqual(response.headers["x-cache"],"miss")
+        self.assertEqual(self.post(mode="semantic").headers["x-cache"],"exact")
 
     def test_invalid_input_does_not_retry(self):
         self.fail="reject"

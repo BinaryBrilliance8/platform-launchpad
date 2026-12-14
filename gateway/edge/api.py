@@ -94,7 +94,7 @@ async def chunks(response, model):
             if not terminal:
                 raise ValueError("missing finish reason")
             return
-        item = json.loads(raw, parse_constant=reject)
+        item = json.loads(raw, object_pairs_hook=strict, parse_constant=reject)
         if not isinstance(item, dict) or "error" in item:
             raise ValueError("upstream error")
         choices = item.get("choices")
@@ -110,8 +110,12 @@ async def chunks(response, model):
             delta = entry["delta"]
             if terminal or not isinstance(delta, dict) or set(delta) - {"role","content","refusal"}:
                 raise ValueError("unsupported provider delta")
-            text = delta.get("content") or ""
-            if not isinstance(text, str) or delta.get("refusal"):
+            # False, 0 and empty containers are malformed, not empty text.
+            text = delta.get("content")
+            if text is None:
+                text = ""
+            if (not isinstance(text, str) or delta.get("role", "assistant") != "assistant"
+                    or delta.get("refusal") not in (None, "")):
                 raise ValueError("unsupported response")
             reason = entry.get("finish_reason")
             if reason is not None:
@@ -134,7 +138,8 @@ async def embedding(http, cfg, text):
                 if len(data) + len(chunk) > MAX_OUTPUT:
                     raise ValueError("embedding too large")
                 data.extend(chunk)
-            return unit_vector(json.loads(data)["data"][0]["embedding"])
+            result = json.loads(data, object_pairs_hook=strict, parse_constant=reject)
+            return unit_vector(result["data"][0]["embedding"])
 
 
 def cached(record):
@@ -211,7 +216,7 @@ class Exchange(Response):
                                 if hit:
                                     decision = "semantic"
                             except (TimeoutError, httpx.HTTPError, ValueError, TypeError, KeyError,
-                                    IndexError, OverflowError):
+                                    IndexError, OverflowError, RecursionError):
                                 metrics.errors.labels("embedding").inc()
                         if hit:
                             await start(primary, decision)
@@ -286,7 +291,11 @@ class Exchange(Response):
                 await error(503, "no_healthy_route")
         except TimeoutError:
             metrics.errors.labels("deadline").inc()
-            await error(504, "deadline")
+            # A slow downstream may have caused the deadline in the first
+            # place. A final error frame must not pin an admission slot.
+            with suppress(TimeoutError, OSError):
+                async with asyncio.timeout(.25):
+                    await error(504, "deadline")
 
 
 class Admission:

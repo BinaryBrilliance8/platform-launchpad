@@ -9,13 +9,13 @@ repeatable tests without a paid API key or GPU.
 
 | Test | Requests/s | Full response p99 |
 |---|---:|---:|
-| Direct fixture, 16 clients | 1,613.84 | 11.979 ms |
-| Uncached gateway, 16 clients | 925.22 | 19.896 ms |
-| Gateway, 70% repeated requests | 1,525.12 | 17.230 ms |
-| Separate k6 ramp, up to 24 users | 827.88 | 24.075 ms |
+| Direct fixture, 16 clients | 1,619.69 | 11.761 ms |
+| Uncached gateway, 16 clients | 894.35 | 20.795 ms |
+| Gateway, 70% repeated requests | 1,542.56 | 16.078 ms |
+| Separate k6 ramp, up to 24 users | 844.11 | 22.383 ms |
 
 The direct and proxy trials each used 1,000 local requests. The k6 run
-checked 11,599 responses. The repeated workload specified the hit ratio.
+checked 11,818 responses. The repeated workload specified the hit ratio.
 [Measured results](BENCHMARK.md) · [Raw timings](results/experiments/benchmark.json)
 · [k6 summary](results/experiments/k6.json) · [Metrics sample](results/experiments/metrics.prom)
 
