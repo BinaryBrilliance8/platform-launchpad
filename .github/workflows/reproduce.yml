@@ -1,0 +1,22 @@
+name: Reproduce from a clean checkout
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python3 verify_all.py --live
+      - run: npm ci --no-audit && npm run worker && node tests/worker.mjs
+        working-directory: product
+      - run: git diff --exit-code
