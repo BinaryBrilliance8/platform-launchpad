@@ -70,14 +70,22 @@ def live():
     # Copy sources into a disposable directory so runs cannot overwrite the archive.
     # Assign private project names and remove only their disposable volumes.
     env={k:v for k,v in os.environ.items() if not k.startswith(("COMPOSE_","UPSTREAM_","GATEWAY_","ECONOMY_","QUALITY_","EMBEDDING_"))}
-    env.update(RATE="100000",BURST="100000",JOBS="1000",BENCH_ENV="Local Compose",BASE_URL="http://127.0.0.1:3099")
+    # Never inherit a developer's service URL or API token. The queue and
+    # scheduler use different loopback endpoints for the same variable.
+    env.pop("BASE_URL", None)
+    env.pop("API_TOKEN", None)
+    settings={
+        "gateway":dict(RATE="100000",BURST="100000"),
+        "workflow":dict(BASE_URL="http://127.0.0.1:8091",JOBS="1000"),
+        "product":dict(BASE_URL="http://127.0.0.1:3099",BENCH_ENV="Local Compose"),
+    }
     with tempfile.TemporaryDirectory(prefix="launchpad-") as tmp:
         for name in ["gateway","workflow","product"]:
             target=Path(tmp)/name
             shutil.copytree(ROOT/name,target,ignore=shutil.ignore_patterns(".env*",".next","node_modules","dist",".git","results","__pycache__","flowline","*.log",".venv"))
             (target/"results").mkdir()
             def run(*args):
-                subprocess.run(args,cwd=target,env=env,check=True)
+                subprocess.run(args,cwd=target,env={**env,**settings[name]},check=True)
             project=["docker","compose","-p","launchproof"+secrets.token_hex(6)]
             try:
                 scale=["--scale","worker=2"] if name=="workflow" else []
