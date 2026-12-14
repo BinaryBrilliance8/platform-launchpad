@@ -6,6 +6,8 @@ import { ArrowLeft, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight,
 import { clock, dayLabel, days, initialSlots, label, localZone, shiftDay, wall, year, zones } from './time';
 import './styles.css';
 
+declare const __HOSTED__:boolean
+const hosted=typeof __HOSTED__!=='undefined' && __HOSTED__
 type Answer = 'yes'|'maybe'|'no';
 type Participant = {id:string,name:string,answers:Record<string,Answer>};
 type Poll = {id:string,title:string,slots:string[],timezone:string,owner:boolean,version:number,finalSlot:string|null,updatedAt:string,participants:Participant[]};
@@ -186,7 +188,7 @@ function Create({navigate,ready}:{navigate:Navigate,ready:boolean}){
 }
 
 function MyPolls({list,navigate}:{list:Poll[],navigate:Navigate}){
-  return <><div className="heading"><div><h1>My polls</h1><p>Polls you’ve organized or answered on this browser.</p></div></div>
+  return <><div className="heading"><div><h1>My polls</h1><p>Polls you’ve organized or answered {hosted?'with this account':'on this browser'}.</p></div></div>
     {!list.length?<div className="card empty"><CalendarDays size={36}/><h2>No polls yet</h2><p>Create a poll to start finding a time together.</p>
       <button className="button primary" onClick={()=>navigate()}>Create a poll</button></div>:
     <div className="poll-list">{list.map(p=><button className="card poll-card" key={p.id} onClick={()=>navigate(p.id)}>
@@ -286,7 +288,7 @@ function Respond({data,mutate,online}:{data:Snapshot,mutate:(m:Mutation)=>Promis
         <p className="hint">{poll.finalSlot?'Voting is closed.':'Choose a response for each time, then save.'}</p></div>
         <div className="zone-clock"><Zone zone={zone} setZone={setZone}/><ClockToggle h24={h24} set={setH24}/></div></div>
       {!poll.finalSlot&&<div className="voter"><label className="field">Your name<input data-testid="voter-name" required disabled={busy} maxLength={40} placeholder="Display name" autoComplete="given-name" value={name} onChange={e=>{setName(e.target.value);setDirty(true)}}/></label>
-        <p className="hint">Anyone with the link can see names and responses. You can edit your vote from this browser.</p></div>}
+        <p className="hint">{hosted?'Members with the link can see names and responses. You can edit your vote while signed in.':'Anyone with the link can see names and responses. You can edit your vote from this browser.'}</p></div>}
       <div className="answer-table" data-owner={poll.owner&&!poll.finalSlot}>
         <div className="answer-row columns"><span>Meeting time</span><span>Group availability</span><span>{poll.finalSlot?'Your vote':'Your response'}</span></div>
         {rows.map(r=>{
@@ -418,8 +420,9 @@ export default function App(){
     </main>
     {help&&<Dialog title="How Overlap works" close={()=>setHelp(false)}>
       <p>Select or drag across 30-minute times, give your meeting a title and create a poll. Use arrow keys to move and Space to select. Changing time zones keeps the same instants.</p>
-      <p>Share the invitation with your group. Each person can vote from a separate browser. The most free votes win. Ties favor more maybe votes, fewer busy votes, then the earliest time.</p>
-      <p>Your session cookie lets you edit your vote and manage polls on this browser. Clearing cookies removes this access. Keep the link private because anyone with it can view responses.</p>
+      <p>Share the invitation with your group. {hosted?'Each participant needs site access and their own signed-in account.':'Each person can vote from a separate browser.'} The most free votes win. Ties favor more maybe votes, fewer busy votes, then the earliest time.</p>
+      <p>{hosted?'Your account lets you edit your vote and manage your polls. Only people with site access and the link can see responses.':'Your session cookie lets you edit your vote and manage polls on this browser. Clearing cookies removes this access. Keep the link private because anyone with it can view responses.'}</p>
+      {hosted&&<p>Engineering reports · <a href="/gateway">Inference Gateway</a> · <a href="/workflow">Flowline</a></p>}
       <div className="dialog-actions"><button className="button primary" onClick={()=>setHelp(false)}>Got it</button></div>
     </Dialog>}
   </div>;

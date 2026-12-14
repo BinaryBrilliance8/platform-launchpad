@@ -1,0 +1,2844 @@
+{
+  "environment": "GitHub Actions ubuntu-latest, Docker Next standalone + PostgreSQL 16 + Redis 7.4",
+  "node": "v24.22.3",
+  "os": "linux",
+  "arch": "x64",
+  "workload": {
+    "voters": 8,
+    "updatesPerVoter": 50,
+    "polls": 1,
+    "slots": 3,
+    "expectedUpdates": 400,
+    "operation": "PUT vote, alternating three answers per actor, one outstanding request per actor",
+    "retryPolicy": "At most six client retries for HTTP 409 with exponential random jitter",
+    "timing": "One closed-loop run. Timed updates after all sessions open. Per-update latency through JSON acknowledgment includes client retries and wait. Final read and verification excluded.",
+    "scope": "HTTP API writes with Redis notifications. No active SSE subscribers or browser rendering."
+  },
+  "sourceSha256": {
+    "server/domain.ts": "c099b43bb07c3b05c5f75c2ce488d55aee95eae433cc1f21a5f990f6a736154d",
+    "server/node.ts": "e5caaa2c24bda531ddce6a70fdec413cd3a566c59a854c18159c9766690f6dc2",
+    "app/api/[...parts]/route.ts": "b767ead763ed2cb7b584cc0765904cac4971c4235951a8d3e8dd2d58911b0ea3",
+    "schema.sql": "67f635418d7dca8643fb2e06b28186ed3943bb002719ba70faef5d5e59420ca1",
+    "package-lock.json": "905668acd9b965fa6833095b9d0cb73e328f02a32cce9c9c8449ea95393b61c3",
+    "tests/fixtures.mjs": "8765fbf070332dfa88b4acf82c00e8af38466c4848236df898b52b11dede2a5e",
+    "tests/load.mjs": "7bb196f0959af0d46efb1ee0d5f38e142685661753aea9829a17ae9ed2c30961"
+  },
+  "status": "passed",
+  "elapsedMs": 1609.028769,
+  "successfulUpdates": 400,
+  "conflicts409": 0,
+  "httpAttempts": 400,
+  "retainedVoters": 8,
+  "finalVersion": 401,
+  "allLatestAnswersVerified": true,
+  "successfulUpdatesPerSecond": 248.59717098072596,
+  "attemptsPerSecond": 248.59717098072596,
+  "latencyMs": {
+    "p50": 18.786970999999994,
+    "p95": 88.53700700000002,
+    "p99": 213.66064999999992,
+    "max": 381.07977100000005
+  },
+  "samples": [
+    {
+      "actor": 0,
+      "iteration": 0,
+      "version": 2,
+      "retries409": 0,
+      "latencyMs": 73.11949400000002
+    },
+    {
+      "actor": 1,
+      "iteration": 0,
+      "version": 3,
+      "retries409": 0,
+      "latencyMs": 102.09885
+    },
+    {
+      "actor": 4,
+      "iteration": 0,
+      "version": 4,
+      "retries409": 0,
+      "latencyMs": 100.14372100000003
+    },
+    {
+      "actor": 3,
+      "iteration": 0,
+      "version": 5,
+      "retries409": 0,
+      "latencyMs": 111.681682
+    },
+    {
+      "actor": 5,
+      "iteration": 0,
+      "version": 6,
+      "retries409": 0,
+      "latencyMs": 112.785042
+    },
+    {
+      "actor": 2,
+      "iteration": 0,
+      "version": 7,
+      "retries409": 0,
+      "latencyMs": 116.09206600000002
+    },
+    {
+      "actor": 0,
+      "iteration": 1,
+      "version": 8,
+      "retries409": 0,
+      "latencyMs": 44.321793000000014
+    },
+    {
+      "actor": 6,
+      "iteration": 0,
+      "version": 9,
+      "retries409": 0,
+      "latencyMs": 121.24850899999998
+    },
+    {
+      "actor": 7,
+      "iteration": 0,
+      "version": 10,
+      "retries409": 0,
+      "latencyMs": 129.755503
+    },
+    {
+      "actor": 1,
+      "iteration": 1,
+      "version": 11,
+      "retries409": 0,
+      "latencyMs": 43.848427000000015
+    },
+    {
+      "actor": 3,
+      "iteration": 1,
+      "version": 12,
+      "retries409": 0,
+      "latencyMs": 36.566828000000015
+    },
+    {
+      "actor": 0,
+      "iteration": 2,
+      "version": 13,
+      "retries409": 0,
+      "latencyMs": 33.278722000000016
+    },
+    {
+      "actor": 2,
+      "iteration": 1,
+      "version": 14,
+      "retries409": 0,
+      "latencyMs": 43.67513500000001
+    },
+    {
+      "actor": 4,
+      "iteration": 1,
+      "version": 15,
+      "retries409": 0,
+      "latencyMs": 64.974088
+    },
+    {
+      "actor": 6,
+      "iteration": 1,
+      "version": 16,
+      "retries409": 0,
+      "latencyMs": 55.209880999999996
+    },
+    {
+      "actor": 0,
+      "iteration": 3,
+      "version": 17,
+      "retries409": 0,
+      "latencyMs": 26.797893999999985
+    },
+    {
+      "actor": 1,
+      "iteration": 2,
+      "version": 18,
+      "retries409": 0,
+      "latencyMs": 46.71525499999996
+    },
+    {
+      "actor": 4,
+      "iteration": 2,
+      "version": 19,
+      "retries409": 0,
+      "latencyMs": 31.308529999999962
+    },
+    {
+      "actor": 6,
+      "iteration": 2,
+      "version": 20,
+      "retries409": 0,
+      "latencyMs": 28.46567799999997
+    },
+    {
+      "actor": 3,
+      "iteration": 2,
+      "version": 21,
+      "retries409": 0,
+      "latencyMs": 69.77180799999996
+    },
+    {
+      "actor": 7,
+      "iteration": 1,
+      "version": 22,
+      "retries409": 0,
+      "latencyMs": 88.53700700000002
+    },
+    {
+      "actor": 2,
+      "iteration": 2,
+      "version": 23,
+      "retries409": 0,
+      "latencyMs": 68.33713699999998
+    },
+    {
+      "actor": 4,
+      "iteration": 3,
+      "version": 24,
+      "retries409": 0,
+      "latencyMs": 33.05348100000003
+    },
+    {
+      "actor": 0,
+      "iteration": 4,
+      "version": 25,
+      "retries409": 0,
+      "latencyMs": 59.82888200000002
+    },
+    {
+      "actor": 1,
+      "iteration": 3,
+      "version": 26,
+      "retries409": 0,
+      "latencyMs": 52.06554299999999
+    },
+    {
+      "actor": 2,
+      "iteration": 3,
+      "version": 27,
+      "retries409": 0,
+      "latencyMs": 31.839242999999954
+    },
+    {
+      "actor": 7,
+      "iteration": 2,
+      "version": 28,
+      "retries409": 0,
+      "latencyMs": 46.27569999999997
+    },
+    {
+      "actor": 4,
+      "iteration": 4,
+      "version": 29,
+      "retries409": 0,
+      "latencyMs": 34.61378300000001
+    },
+    {
+      "actor": 1,
+      "iteration": 4,
+      "version": 30,
+      "retries409": 0,
+      "latencyMs": 30.172461999999996
+    },
+    {
+      "actor": 0,
+      "iteration": 5,
+      "version": 31,
+      "retries409": 0,
+      "latencyMs": 38.12621899999999
+    },
+    {
+      "actor": 2,
+      "iteration": 4,
+      "version": 32,
+      "retries409": 0,
+      "latencyMs": 22.136811000000023
+    },
+    {
+      "actor": 4,
+      "iteration": 5,
+      "version": 33,
+      "retries409": 0,
+      "latencyMs": 16.146015000000034
+    },
+    {
+      "actor": 6,
+      "iteration": 3,
+      "version": 34,
+      "retries409": 0,
+      "latencyMs": 88.19893400000001
+    },
+    {
+      "actor": 1,
+      "iteration": 5,
+      "version": 35,
+      "retries409": 0,
+      "latencyMs": 22.18387100000001
+    },
+    {
+      "actor": 0,
+      "iteration": 6,
+      "version": 36,
+      "retries409": 0,
+      "latencyMs": 17.938917000000004
+    },
+    {
+      "actor": 2,
+      "iteration": 5,
+      "version": 37,
+      "retries409": 0,
+      "latencyMs": 21.147463000000016
+    },
+    {
+      "actor": 4,
+      "iteration": 6,
+      "version": 38,
+      "retries409": 0,
+      "latencyMs": 22.020403999999985
+    },
+    {
+      "actor": 1,
+      "iteration": 6,
+      "version": 39,
+      "retries409": 0,
+      "latencyMs": 14.48127500000004
+    },
+    {
+      "actor": 6,
+      "iteration": 4,
+      "version": 40,
+      "retries409": 0,
+      "latencyMs": 20.65339499999999
+    },
+    {
+      "actor": 7,
+      "iteration": 3,
+      "version": 41,
+      "retries409": 0,
+      "latencyMs": 51.99578700000001
+    },
+    {
+      "actor": 4,
+      "iteration": 7,
+      "version": 42,
+      "retries409": 0,
+      "latencyMs": 14.326791000000014
+    },
+    {
+      "actor": 2,
+      "iteration": 6,
+      "version": 43,
+      "retries409": 0,
+      "latencyMs": 20.32240399999995
+    },
+    {
+      "actor": 6,
+      "iteration": 5,
+      "version": 44,
+      "retries409": 0,
+      "latencyMs": 12.585755999999947
+    },
+    {
+      "actor": 7,
+      "iteration": 4,
+      "version": 45,
+      "retries409": 0,
+      "latencyMs": 13.373347999999964
+    },
+    {
+      "actor": 2,
+      "iteration": 7,
+      "version": 46,
+      "retries409": 0,
+      "latencyMs": 9.31096100000002
+    },
+    {
+      "actor": 1,
+      "iteration": 7,
+      "version": 47,
+      "retries409": 0,
+      "latencyMs": 27.992542000000014
+    },
+    {
+      "actor": 6,
+      "iteration": 6,
+      "version": 48,
+      "retries409": 0,
+      "latencyMs": 15.291511000000014
+    },
+    {
+      "actor": 0,
+      "iteration": 7,
+      "version": 49,
+      "retries409": 0,
+      "latencyMs": 49.29141400000003
+    },
+    {
+      "actor": 1,
+      "iteration": 8,
+      "version": 50,
+      "retries409": 0,
+      "latencyMs": 11.18616800000001
+    },
+    {
+      "actor": 6,
+      "iteration": 7,
+      "version": 51,
+      "retries409": 0,
+      "latencyMs": 16.775817000000018
+    },
+    {
+      "actor": 2,
+      "iteration": 8,
+      "version": 52,
+      "retries409": 0,
+      "latencyMs": 30.950378
+    },
+    {
+      "actor": 0,
+      "iteration": 8,
+      "version": 53,
+      "retries409": 0,
+      "latencyMs": 21.33520699999997
+    },
+    {
+      "actor": 1,
+      "iteration": 9,
+      "version": 54,
+      "retries409": 0,
+      "latencyMs": 22.284865000000025
+    },
+    {
+      "actor": 6,
+      "iteration": 8,
+      "version": 55,
+      "retries409": 0,
+      "latencyMs": 12.401778000000036
+    },
+    {
+      "actor": 4,
+      "iteration": 8,
+      "version": 56,
+      "retries409": 0,
+      "latencyMs": 52.25466899999998
+    },
+    {
+      "actor": 2,
+      "iteration": 9,
+      "version": 57,
+      "retries409": 0,
+      "latencyMs": 18.838769999999954
+    },
+    {
+      "actor": 1,
+      "iteration": 10,
+      "version": 58,
+      "retries409": 0,
+      "latencyMs": 11.58720599999998
+    },
+    {
+      "actor": 7,
+      "iteration": 5,
+      "version": 59,
+      "retries409": 0,
+      "latencyMs": 54.585185999999965
+    },
+    {
+      "actor": 1,
+      "iteration": 11,
+      "version": 61,
+      "retries409": 0,
+      "latencyMs": 11.89354800000001
+    },
+    {
+      "actor": 0,
+      "iteration": 9,
+      "version": 60,
+      "retries409": 0,
+      "latencyMs": 27.443430999999975
+    },
+    {
+      "actor": 7,
+      "iteration": 6,
+      "version": 62,
+      "retries409": 0,
+      "latencyMs": 13.336422000000084
+    },
+    {
+      "actor": 3,
+      "iteration": 3,
+      "version": 63,
+      "retries409": 0,
+      "latencyMs": 184.28047800000007
+    },
+    {
+      "actor": 6,
+      "iteration": 9,
+      "version": 64,
+      "retries409": 0,
+      "latencyMs": 36.38062599999995
+    },
+    {
+      "actor": 1,
+      "iteration": 12,
+      "version": 65,
+      "retries409": 0,
+      "latencyMs": 19.560913000000028
+    },
+    {
+      "actor": 2,
+      "iteration": 10,
+      "version": 66,
+      "retries409": 0,
+      "latencyMs": 35.03469899999993
+    },
+    {
+      "actor": 0,
+      "iteration": 10,
+      "version": 67,
+      "retries409": 0,
+      "latencyMs": 28.680643999999916
+    },
+    {
+      "actor": 7,
+      "iteration": 7,
+      "version": 68,
+      "retries409": 0,
+      "latencyMs": 25.244393999999943
+    },
+    {
+      "actor": 1,
+      "iteration": 13,
+      "version": 69,
+      "retries409": 0,
+      "latencyMs": 11.377116999999998
+    },
+    {
+      "actor": 3,
+      "iteration": 4,
+      "version": 70,
+      "retries409": 0,
+      "latencyMs": 31.26225999999997
+    },
+    {
+      "actor": 6,
+      "iteration": 10,
+      "version": 71,
+      "retries409": 0,
+      "latencyMs": 28.355101000000104
+    },
+    {
+      "actor": 2,
+      "iteration": 11,
+      "version": 72,
+      "retries409": 0,
+      "latencyMs": 22.188177999999994
+    },
+    {
+      "actor": 0,
+      "iteration": 11,
+      "version": 73,
+      "retries409": 0,
+      "latencyMs": 19.282301000000075
+    },
+    {
+      "actor": 3,
+      "iteration": 5,
+      "version": 74,
+      "retries409": 0,
+      "latencyMs": 13.211232999999993
+    },
+    {
+      "actor": 7,
+      "iteration": 8,
+      "version": 75,
+      "retries409": 0,
+      "latencyMs": 23.741238000000067
+    },
+    {
+      "actor": 6,
+      "iteration": 11,
+      "version": 76,
+      "retries409": 0,
+      "latencyMs": 16.951382999999964
+    },
+    {
+      "actor": 0,
+      "iteration": 12,
+      "version": 77,
+      "retries409": 0,
+      "latencyMs": 19.65068700000006
+    },
+    {
+      "actor": 3,
+      "iteration": 6,
+      "version": 78,
+      "retries409": 0,
+      "latencyMs": 26.125846000000024
+    },
+    {
+      "actor": 2,
+      "iteration": 12,
+      "version": 79,
+      "retries409": 0,
+      "latencyMs": 33.91666600000008
+    },
+    {
+      "actor": 1,
+      "iteration": 14,
+      "version": 80,
+      "retries409": 0,
+      "latencyMs": 51.99140999999997
+    },
+    {
+      "actor": 7,
+      "iteration": 9,
+      "version": 81,
+      "retries409": 0,
+      "latencyMs": 38.67370600000004
+    },
+    {
+      "actor": 5,
+      "iteration": 1,
+      "version": 82,
+      "retries409": 0,
+      "latencyMs": 381.07977100000005
+    },
+    {
+      "actor": 6,
+      "iteration": 12,
+      "version": 83,
+      "retries409": 0,
+      "latencyMs": 43.94267000000002
+    },
+    {
+      "actor": 3,
+      "iteration": 7,
+      "version": 84,
+      "retries409": 0,
+      "latencyMs": 27.124549000000002
+    },
+    {
+      "actor": 2,
+      "iteration": 13,
+      "version": 85,
+      "retries409": 0,
+      "latencyMs": 29.813027000000034
+    },
+    {
+      "actor": 0,
+      "iteration": 13,
+      "version": 86,
+      "retries409": 0,
+      "latencyMs": 43.60366699999997
+    },
+    {
+      "actor": 7,
+      "iteration": 10,
+      "version": 87,
+      "retries409": 0,
+      "latencyMs": 21.065959999999905
+    },
+    {
+      "actor": 1,
+      "iteration": 15,
+      "version": 88,
+      "retries409": 0,
+      "latencyMs": 34.34384399999999
+    },
+    {
+      "actor": 6,
+      "iteration": 13,
+      "version": 89,
+      "retries409": 0,
+      "latencyMs": 17.84123999999997
+    },
+    {
+      "actor": 2,
+      "iteration": 14,
+      "version": 90,
+      "retries409": 0,
+      "latencyMs": 13.914287000000058
+    },
+    {
+      "actor": 3,
+      "iteration": 8,
+      "version": 91,
+      "retries409": 0,
+      "latencyMs": 23.666486000000077
+    },
+    {
+      "actor": 7,
+      "iteration": 11,
+      "version": 92,
+      "retries409": 0,
+      "latencyMs": 30.637885000000097
+    },
+    {
+      "actor": 1,
+      "iteration": 16,
+      "version": 94,
+      "retries409": 0,
+      "latencyMs": 28.087445000000002
+    },
+    {
+      "actor": 0,
+      "iteration": 14,
+      "version": 93,
+      "retries409": 0,
+      "latencyMs": 33.92482000000007
+    },
+    {
+      "actor": 6,
+      "iteration": 14,
+      "version": 95,
+      "retries409": 0,
+      "latencyMs": 31.956791000000067
+    },
+    {
+      "actor": 3,
+      "iteration": 9,
+      "version": 96,
+      "retries409": 0,
+      "latencyMs": 29.24571900000001
+    },
+    {
+      "actor": 1,
+      "iteration": 17,
+      "version": 97,
+      "retries409": 0,
+      "latencyMs": 14.185396999999966
+    },
+    {
+      "actor": 5,
+      "iteration": 2,
+      "version": 98,
+      "retries409": 0,
+      "latencyMs": 63.81845899999996
+    },
+    {
+      "actor": 6,
+      "iteration": 15,
+      "version": 99,
+      "retries409": 0,
+      "latencyMs": 13.453829999999925
+    },
+    {
+      "actor": 2,
+      "iteration": 15,
+      "version": 100,
+      "retries409": 0,
+      "latencyMs": 45.39867400000003
+    },
+    {
+      "actor": 7,
+      "iteration": 12,
+      "version": 102,
+      "retries409": 0,
+      "latencyMs": 28.196510999999987
+    },
+    {
+      "actor": 3,
+      "iteration": 10,
+      "version": 101,
+      "retries409": 0,
+      "latencyMs": 14.614487000000054
+    },
+    {
+      "actor": 0,
+      "iteration": 15,
+      "version": 103,
+      "retries409": 0,
+      "latencyMs": 30.590774999999894
+    },
+    {
+      "actor": 5,
+      "iteration": 3,
+      "version": 104,
+      "retries409": 0,
+      "latencyMs": 13.733323000000041
+    },
+    {
+      "actor": 1,
+      "iteration": 18,
+      "version": 105,
+      "retries409": 0,
+      "latencyMs": 26.393101
+    },
+    {
+      "actor": 0,
+      "iteration": 16,
+      "version": 106,
+      "retries409": 0,
+      "latencyMs": 9.902605999999992
+    },
+    {
+      "actor": 3,
+      "iteration": 11,
+      "version": 107,
+      "retries409": 0,
+      "latencyMs": 17.713756999999987
+    },
+    {
+      "actor": 5,
+      "iteration": 4,
+      "version": 108,
+      "retries409": 0,
+      "latencyMs": 12.088574999999992
+    },
+    {
+      "actor": 7,
+      "iteration": 13,
+      "version": 109,
+      "retries409": 0,
+      "latencyMs": 22.44230200000004
+    },
+    {
+      "actor": 2,
+      "iteration": 16,
+      "version": 110,
+      "retries409": 0,
+      "latencyMs": 28.402883000000088
+    },
+    {
+      "actor": 1,
+      "iteration": 19,
+      "version": 111,
+      "retries409": 0,
+      "latencyMs": 17.862631999999962
+    },
+    {
+      "actor": 5,
+      "iteration": 5,
+      "version": 112,
+      "retries409": 0,
+      "latencyMs": 14.841019000000074
+    },
+    {
+      "actor": 0,
+      "iteration": 17,
+      "version": 113,
+      "retries409": 0,
+      "latencyMs": 25.155538999999976
+    },
+    {
+      "actor": 3,
+      "iteration": 12,
+      "version": 114,
+      "retries409": 0,
+      "latencyMs": 21.647640000000024
+    },
+    {
+      "actor": 2,
+      "iteration": 17,
+      "version": 115,
+      "retries409": 0,
+      "latencyMs": 17.833678000000077
+    },
+    {
+      "actor": 5,
+      "iteration": 6,
+      "version": 116,
+      "retries409": 0,
+      "latencyMs": 8.714457999999922
+    },
+    {
+      "actor": 7,
+      "iteration": 14,
+      "version": 117,
+      "retries409": 0,
+      "latencyMs": 26.743272000000047
+    },
+    {
+      "actor": 3,
+      "iteration": 13,
+      "version": 118,
+      "retries409": 0,
+      "latencyMs": 12.455850000000055
+    },
+    {
+      "actor": 1,
+      "iteration": 20,
+      "version": 119,
+      "retries409": 0,
+      "latencyMs": 24.46264999999994
+    },
+    {
+      "actor": 7,
+      "iteration": 15,
+      "version": 120,
+      "retries409": 0,
+      "latencyMs": 12.575169999999957
+    },
+    {
+      "actor": 3,
+      "iteration": 14,
+      "version": 121,
+      "retries409": 0,
+      "latencyMs": 11.761669000000097
+    },
+    {
+      "actor": 5,
+      "iteration": 7,
+      "version": 122,
+      "retries409": 0,
+      "latencyMs": 23.19924800000001
+    },
+    {
+      "actor": 0,
+      "iteration": 18,
+      "version": 123,
+      "retries409": 0,
+      "latencyMs": 27.441738999999984
+    },
+    {
+      "actor": 2,
+      "iteration": 18,
+      "version": 124,
+      "retries409": 0,
+      "latencyMs": 32.02658699999995
+    },
+    {
+      "actor": 7,
+      "iteration": 16,
+      "version": 125,
+      "retries409": 0,
+      "latencyMs": 13.861798000000022
+    },
+    {
+      "actor": 5,
+      "iteration": 8,
+      "version": 126,
+      "retries409": 0,
+      "latencyMs": 14.382945999999947
+    },
+    {
+      "actor": 1,
+      "iteration": 21,
+      "version": 127,
+      "retries409": 0,
+      "latencyMs": 24.38759600000003
+    },
+    {
+      "actor": 2,
+      "iteration": 19,
+      "version": 128,
+      "retries409": 0,
+      "latencyMs": 8.397448000000054
+    },
+    {
+      "actor": 7,
+      "iteration": 17,
+      "version": 129,
+      "retries409": 0,
+      "latencyMs": 10.450294999999983
+    },
+    {
+      "actor": 3,
+      "iteration": 15,
+      "version": 130,
+      "retries409": 0,
+      "latencyMs": 26.577942000000007
+    },
+    {
+      "actor": 1,
+      "iteration": 22,
+      "version": 131,
+      "retries409": 0,
+      "latencyMs": 13.214588000000049
+    },
+    {
+      "actor": 5,
+      "iteration": 9,
+      "version": 132,
+      "retries409": 0,
+      "latencyMs": 16.8545969999999
+    },
+    {
+      "actor": 2,
+      "iteration": 20,
+      "version": 133,
+      "retries409": 0,
+      "latencyMs": 16.086926000000062
+    },
+    {
+      "actor": 7,
+      "iteration": 18,
+      "version": 134,
+      "retries409": 0,
+      "latencyMs": 12.167704000000072
+    },
+    {
+      "actor": 1,
+      "iteration": 23,
+      "version": 135,
+      "retries409": 0,
+      "latencyMs": 9.894404000000009
+    },
+    {
+      "actor": 3,
+      "iteration": 16,
+      "version": 136,
+      "retries409": 0,
+      "latencyMs": 16.539209999999912
+    },
+    {
+      "actor": 2,
+      "iteration": 21,
+      "version": 137,
+      "retries409": 0,
+      "latencyMs": 12.612015000000042
+    },
+    {
+      "actor": 3,
+      "iteration": 17,
+      "version": 138,
+      "retries409": 0,
+      "latencyMs": 7.03398500000003
+    },
+    {
+      "actor": 2,
+      "iteration": 22,
+      "version": 139,
+      "retries409": 0,
+      "latencyMs": 6.829515000000015
+    },
+    {
+      "actor": 3,
+      "iteration": 18,
+      "version": 140,
+      "retries409": 0,
+      "latencyMs": 5.894909999999982
+    },
+    {
+      "actor": 1,
+      "iteration": 24,
+      "version": 141,
+      "retries409": 0,
+      "latencyMs": 20.31957
+    },
+    {
+      "actor": 2,
+      "iteration": 23,
+      "version": 142,
+      "retries409": 0,
+      "latencyMs": 7.110210000000052
+    },
+    {
+      "actor": 5,
+      "iteration": 10,
+      "version": 143,
+      "retries409": 0,
+      "latencyMs": 33.26989900000001
+    },
+    {
+      "actor": 6,
+      "iteration": 16,
+      "version": 144,
+      "retries409": 0,
+      "latencyMs": 136.81933300000003
+    },
+    {
+      "actor": 1,
+      "iteration": 25,
+      "version": 145,
+      "retries409": 0,
+      "latencyMs": 12.974325000000022
+    },
+    {
+      "actor": 5,
+      "iteration": 11,
+      "version": 146,
+      "retries409": 0,
+      "latencyMs": 8.268552
+    },
+    {
+      "actor": 3,
+      "iteration": 19,
+      "version": 147,
+      "retries409": 0,
+      "latencyMs": 18.819759999999974
+    },
+    {
+      "actor": 6,
+      "iteration": 17,
+      "version": 148,
+      "retries409": 0,
+      "latencyMs": 12.399694000000068
+    },
+    {
+      "actor": 1,
+      "iteration": 26,
+      "version": 149,
+      "retries409": 0,
+      "latencyMs": 12.520708000000013
+    },
+    {
+      "actor": 4,
+      "iteration": 9,
+      "version": 150,
+      "retries409": 0,
+      "latencyMs": 345.503152
+    },
+    {
+      "actor": 7,
+      "iteration": 19,
+      "version": 151,
+      "retries409": 0,
+      "latencyMs": 58.14698499999997
+    },
+    {
+      "actor": 5,
+      "iteration": 12,
+      "version": 152,
+      "retries409": 0,
+      "latencyMs": 19.00363900000002
+    },
+    {
+      "actor": 2,
+      "iteration": 24,
+      "version": 153,
+      "retries409": 0,
+      "latencyMs": 35.8744999999999
+    },
+    {
+      "actor": 4,
+      "iteration": 10,
+      "version": 154,
+      "retries409": 0,
+      "latencyMs": 10.229581000000053
+    },
+    {
+      "actor": 1,
+      "iteration": 27,
+      "version": 155,
+      "retries409": 0,
+      "latencyMs": 16.38712899999996
+    },
+    {
+      "actor": 6,
+      "iteration": 18,
+      "version": 156,
+      "retries409": 0,
+      "latencyMs": 26.115392000000043
+    },
+    {
+      "actor": 7,
+      "iteration": 20,
+      "version": 157,
+      "retries409": 0,
+      "latencyMs": 12.645336999999927
+    },
+    {
+      "actor": 3,
+      "iteration": 20,
+      "version": 158,
+      "retries409": 0,
+      "latencyMs": 34.91163299999994
+    },
+    {
+      "actor": 1,
+      "iteration": 28,
+      "version": 159,
+      "retries409": 0,
+      "latencyMs": 11.086477000000059
+    },
+    {
+      "actor": 2,
+      "iteration": 25,
+      "version": 160,
+      "retries409": 0,
+      "latencyMs": 18.376559999999927
+    },
+    {
+      "actor": 6,
+      "iteration": 19,
+      "version": 161,
+      "retries409": 0,
+      "latencyMs": 11.413641999999982
+    },
+    {
+      "actor": 3,
+      "iteration": 21,
+      "version": 162,
+      "retries409": 0,
+      "latencyMs": 11.047769000000017
+    },
+    {
+      "actor": 7,
+      "iteration": 21,
+      "version": 163,
+      "retries409": 0,
+      "latencyMs": 19.207746999999927
+    },
+    {
+      "actor": 4,
+      "iteration": 11,
+      "version": 164,
+      "retries409": 0,
+      "latencyMs": 30.46718599999997
+    },
+    {
+      "actor": 2,
+      "iteration": 26,
+      "version": 165,
+      "retries409": 0,
+      "latencyMs": 17.03969600000005
+    },
+    {
+      "actor": 1,
+      "iteration": 29,
+      "version": 166,
+      "retries409": 0,
+      "latencyMs": 23.92922400000009
+    },
+    {
+      "actor": 7,
+      "iteration": 22,
+      "version": 167,
+      "retries409": 0,
+      "latencyMs": 14.063443000000007
+    },
+    {
+      "actor": 4,
+      "iteration": 12,
+      "version": 168,
+      "retries409": 0,
+      "latencyMs": 16.286427000000003
+    },
+    {
+      "actor": 6,
+      "iteration": 20,
+      "version": 169,
+      "retries409": 0,
+      "latencyMs": 29.975062999999977
+    },
+    {
+      "actor": 5,
+      "iteration": 13,
+      "version": 170,
+      "retries409": 0,
+      "latencyMs": 59.73849499999994
+    },
+    {
+      "actor": 0,
+      "iteration": 19,
+      "version": 171,
+      "retries409": 0,
+      "latencyMs": 154.85598900000002
+    },
+    {
+      "actor": 6,
+      "iteration": 21,
+      "version": 172,
+      "retries409": 0,
+      "latencyMs": 13.895278000000076
+    },
+    {
+      "actor": 7,
+      "iteration": 23,
+      "version": 173,
+      "retries409": 0,
+      "latencyMs": 22.614833999999973
+    },
+    {
+      "actor": 3,
+      "iteration": 22,
+      "version": 174,
+      "retries409": 0,
+      "latencyMs": 45.42240000000004
+    },
+    {
+      "actor": 4,
+      "iteration": 13,
+      "version": 175,
+      "retries409": 0,
+      "latencyMs": 24.875305000000026
+    },
+    {
+      "actor": 1,
+      "iteration": 30,
+      "version": 176,
+      "retries409": 0,
+      "latencyMs": 38.67950499999995
+    },
+    {
+      "actor": 7,
+      "iteration": 24,
+      "version": 178,
+      "retries409": 0,
+      "latencyMs": 17.58529199999998
+    },
+    {
+      "actor": 0,
+      "iteration": 20,
+      "version": 177,
+      "retries409": 0,
+      "latencyMs": 21.960432999999966
+    },
+    {
+      "actor": 2,
+      "iteration": 27,
+      "version": 179,
+      "retries409": 0,
+      "latencyMs": 49.72642300000007
+    },
+    {
+      "actor": 4,
+      "iteration": 14,
+      "version": 180,
+      "retries409": 0,
+      "latencyMs": 16.130329999999958
+    },
+    {
+      "actor": 6,
+      "iteration": 22,
+      "version": 181,
+      "retries409": 0,
+      "latencyMs": 29.652653999999984
+    },
+    {
+      "actor": 0,
+      "iteration": 21,
+      "version": 182,
+      "retries409": 0,
+      "latencyMs": 14.561086000000046
+    },
+    {
+      "actor": 2,
+      "iteration": 28,
+      "version": 183,
+      "retries409": 0,
+      "latencyMs": 13.50792100000001
+    },
+    {
+      "actor": 3,
+      "iteration": 23,
+      "version": 184,
+      "retries409": 0,
+      "latencyMs": 32.495136
+    },
+    {
+      "actor": 7,
+      "iteration": 25,
+      "version": 185,
+      "retries409": 0,
+      "latencyMs": 21.745869000000084
+    },
+    {
+      "actor": 4,
+      "iteration": 15,
+      "version": 186,
+      "retries409": 0,
+      "latencyMs": 17.768590000000017
+    },
+    {
+      "actor": 6,
+      "iteration": 23,
+      "version": 187,
+      "retries409": 0,
+      "latencyMs": 16.642725999999925
+    },
+    {
+      "actor": 0,
+      "iteration": 22,
+      "version": 188,
+      "retries409": 0,
+      "latencyMs": 15.417412000000013
+    },
+    {
+      "actor": 2,
+      "iteration": 29,
+      "version": 189,
+      "retries409": 0,
+      "latencyMs": 15.792810000000031
+    },
+    {
+      "actor": 4,
+      "iteration": 16,
+      "version": 190,
+      "retries409": 0,
+      "latencyMs": 12.164659000000029
+    },
+    {
+      "actor": 3,
+      "iteration": 24,
+      "version": 191,
+      "retries409": 0,
+      "latencyMs": 18.01569399999994
+    },
+    {
+      "actor": 0,
+      "iteration": 23,
+      "version": 192,
+      "retries409": 0,
+      "latencyMs": 11.893729000000008
+    },
+    {
+      "actor": 6,
+      "iteration": 24,
+      "version": 193,
+      "retries409": 0,
+      "latencyMs": 15.858208999999988
+    },
+    {
+      "actor": 3,
+      "iteration": 25,
+      "version": 194,
+      "retries409": 0,
+      "latencyMs": 8.747017000000028
+    },
+    {
+      "actor": 7,
+      "iteration": 26,
+      "version": 195,
+      "retries409": 0,
+      "latencyMs": 30.39590899999996
+    },
+    {
+      "actor": 6,
+      "iteration": 25,
+      "version": 196,
+      "retries409": 0,
+      "latencyMs": 8.38868500000001
+    },
+    {
+      "actor": 0,
+      "iteration": 24,
+      "version": 197,
+      "retries409": 0,
+      "latencyMs": 14.892176999999947
+    },
+    {
+      "actor": 2,
+      "iteration": 30,
+      "version": 198,
+      "retries409": 0,
+      "latencyMs": 28.414319999999975
+    },
+    {
+      "actor": 7,
+      "iteration": 27,
+      "version": 199,
+      "retries409": 0,
+      "latencyMs": 12.294046000000094
+    },
+    {
+      "actor": 6,
+      "iteration": 26,
+      "version": 200,
+      "retries409": 0,
+      "latencyMs": 12.119019999999978
+    },
+    {
+      "actor": 1,
+      "iteration": 31,
+      "version": 201,
+      "retries409": 0,
+      "latencyMs": 72.08175399999993
+    },
+    {
+      "actor": 2,
+      "iteration": 31,
+      "version": 202,
+      "retries409": 0,
+      "latencyMs": 12.759959999999978
+    },
+    {
+      "actor": 7,
+      "iteration": 28,
+      "version": 203,
+      "retries409": 0,
+      "latencyMs": 9.87907999999993
+    },
+    {
+      "actor": 1,
+      "iteration": 32,
+      "version": 204,
+      "retries409": 0,
+      "latencyMs": 8.101019999999949
+    },
+    {
+      "actor": 6,
+      "iteration": 27,
+      "version": 205,
+      "retries409": 0,
+      "latencyMs": 18.55835400000001
+    },
+    {
+      "actor": 7,
+      "iteration": 29,
+      "version": 206,
+      "retries409": 0,
+      "latencyMs": 12.340615999999955
+    },
+    {
+      "actor": 1,
+      "iteration": 33,
+      "version": 207,
+      "retries409": 0,
+      "latencyMs": 10.124010999999882
+    },
+    {
+      "actor": 2,
+      "iteration": 32,
+      "version": 208,
+      "retries409": 0,
+      "latencyMs": 17.42415900000003
+    },
+    {
+      "actor": 4,
+      "iteration": 17,
+      "version": 209,
+      "retries409": 0,
+      "latencyMs": 76.91794300000004
+    },
+    {
+      "actor": 7,
+      "iteration": 30,
+      "version": 210,
+      "retries409": 0,
+      "latencyMs": 28.14711599999987
+    },
+    {
+      "actor": 6,
+      "iteration": 28,
+      "version": 211,
+      "retries409": 0,
+      "latencyMs": 45.24308700000006
+    },
+    {
+      "actor": 2,
+      "iteration": 33,
+      "version": 212,
+      "retries409": 0,
+      "latencyMs": 49.040674999999965
+    },
+    {
+      "actor": 1,
+      "iteration": 34,
+      "version": 213,
+      "retries409": 0,
+      "latencyMs": 58.703697999999804
+    },
+    {
+      "actor": 0,
+      "iteration": 25,
+      "version": 214,
+      "retries409": 0,
+      "latencyMs": 101.51016900000002
+    },
+    {
+      "actor": 7,
+      "iteration": 31,
+      "version": 215,
+      "retries409": 0,
+      "latencyMs": 45.094663999999966
+    },
+    {
+      "actor": 1,
+      "iteration": 35,
+      "version": 216,
+      "retries409": 0,
+      "latencyMs": 15.338682999999946
+    },
+    {
+      "actor": 4,
+      "iteration": 18,
+      "version": 217,
+      "retries409": 0,
+      "latencyMs": 50.95045500000015
+    },
+    {
+      "actor": 0,
+      "iteration": 26,
+      "version": 218,
+      "retries409": 0,
+      "latencyMs": 15.94166499999983
+    },
+    {
+      "actor": 7,
+      "iteration": 32,
+      "version": 219,
+      "retries409": 0,
+      "latencyMs": 16.090580000000045
+    },
+    {
+      "actor": 4,
+      "iteration": 19,
+      "version": 220,
+      "retries409": 0,
+      "latencyMs": 14.323918000000049
+    },
+    {
+      "actor": 1,
+      "iteration": 36,
+      "version": 221,
+      "retries409": 0,
+      "latencyMs": 23.344577999999956
+    },
+    {
+      "actor": 2,
+      "iteration": 34,
+      "version": 222,
+      "retries409": 0,
+      "latencyMs": 47.13002400000005
+    },
+    {
+      "actor": 7,
+      "iteration": 33,
+      "version": 223,
+      "retries409": 0,
+      "latencyMs": 11.555305999999973
+    },
+    {
+      "actor": 0,
+      "iteration": 27,
+      "version": 224,
+      "retries409": 0,
+      "latencyMs": 18.841153000000077
+    },
+    {
+      "actor": 1,
+      "iteration": 37,
+      "version": 225,
+      "retries409": 0,
+      "latencyMs": 11.68176799999992
+    },
+    {
+      "actor": 7,
+      "iteration": 34,
+      "version": 226,
+      "retries409": 0,
+      "latencyMs": 12.671165999999857
+    },
+    {
+      "actor": 4,
+      "iteration": 20,
+      "version": 227,
+      "retries409": 0,
+      "latencyMs": 25.263742999999977
+    },
+    {
+      "actor": 0,
+      "iteration": 28,
+      "version": 228,
+      "retries409": 0,
+      "latencyMs": 13.410254000000123
+    },
+    {
+      "actor": 4,
+      "iteration": 21,
+      "version": 229,
+      "retries409": 0,
+      "latencyMs": 7.7009740000000875
+    },
+    {
+      "actor": 0,
+      "iteration": 29,
+      "version": 230,
+      "retries409": 0,
+      "latencyMs": 6.059199999999919
+    },
+    {
+      "actor": 1,
+      "iteration": 38,
+      "version": 231,
+      "retries409": 0,
+      "latencyMs": 22.57743800000003
+    },
+    {
+      "actor": 5,
+      "iteration": 14,
+      "version": 232,
+      "retries409": 0,
+      "latencyMs": 251.78103899999996
+    },
+    {
+      "actor": 4,
+      "iteration": 22,
+      "version": 233,
+      "retries409": 0,
+      "latencyMs": 15.036605000000009
+    },
+    {
+      "actor": 0,
+      "iteration": 30,
+      "version": 234,
+      "retries409": 0,
+      "latencyMs": 16.545339000000013
+    },
+    {
+      "actor": 1,
+      "iteration": 39,
+      "version": 235,
+      "retries409": 0,
+      "latencyMs": 11.569930000000113
+    },
+    {
+      "actor": 5,
+      "iteration": 15,
+      "version": 236,
+      "retries409": 0,
+      "latencyMs": 9.038788000000068
+    },
+    {
+      "actor": 4,
+      "iteration": 23,
+      "version": 237,
+      "retries409": 0,
+      "latencyMs": 10.504696999999851
+    },
+    {
+      "actor": 1,
+      "iteration": 40,
+      "version": 238,
+      "retries409": 0,
+      "latencyMs": 8.652943999999934
+    },
+    {
+      "actor": 0,
+      "iteration": 31,
+      "version": 239,
+      "retries409": 0,
+      "latencyMs": 11.841850000000022
+    },
+    {
+      "actor": 5,
+      "iteration": 16,
+      "version": 240,
+      "retries409": 0,
+      "latencyMs": 10.673633000000109
+    },
+    {
+      "actor": 0,
+      "iteration": 32,
+      "version": 241,
+      "retries409": 0,
+      "latencyMs": 7.558969000000161
+    },
+    {
+      "actor": 4,
+      "iteration": 24,
+      "version": 242,
+      "retries409": 0,
+      "latencyMs": 19.150431000000026
+    },
+    {
+      "actor": 7,
+      "iteration": 35,
+      "version": 243,
+      "retries409": 0,
+      "latencyMs": 58.11628900000005
+    },
+    {
+      "actor": 1,
+      "iteration": 41,
+      "version": 244,
+      "retries409": 0,
+      "latencyMs": 20.30955499999982
+    },
+    {
+      "actor": 0,
+      "iteration": 33,
+      "version": 245,
+      "retries409": 0,
+      "latencyMs": 10.578519000000142
+    },
+    {
+      "actor": 3,
+      "iteration": 26,
+      "version": 246,
+      "retries409": 0,
+      "latencyMs": 213.66064999999992
+    },
+    {
+      "actor": 2,
+      "iteration": 35,
+      "version": 247,
+      "retries409": 0,
+      "latencyMs": 82.8733259999999
+    },
+    {
+      "actor": 5,
+      "iteration": 17,
+      "version": 248,
+      "retries409": 0,
+      "latencyMs": 31.77957399999991
+    },
+    {
+      "actor": 0,
+      "iteration": 34,
+      "version": 249,
+      "retries409": 0,
+      "latencyMs": 18.37462699999992
+    },
+    {
+      "actor": 2,
+      "iteration": 36,
+      "version": 250,
+      "retries409": 0,
+      "latencyMs": 13.188358000000107
+    },
+    {
+      "actor": 3,
+      "iteration": 27,
+      "version": 251,
+      "retries409": 0,
+      "latencyMs": 27.48175900000001
+    },
+    {
+      "actor": 4,
+      "iteration": 25,
+      "version": 252,
+      "retries409": 0,
+      "latencyMs": 35.96081000000004
+    },
+    {
+      "actor": 0,
+      "iteration": 35,
+      "version": 253,
+      "retries409": 0,
+      "latencyMs": 16.117251000000124
+    },
+    {
+      "actor": 7,
+      "iteration": 36,
+      "version": 254,
+      "retries409": 0,
+      "latencyMs": 38.87819599999989
+    },
+    {
+      "actor": 3,
+      "iteration": 28,
+      "version": 255,
+      "retries409": 0,
+      "latencyMs": 15.90673199999992
+    },
+    {
+      "actor": 2,
+      "iteration": 37,
+      "version": 257,
+      "retries409": 0,
+      "latencyMs": 28.354771000000028
+    },
+    {
+      "actor": 5,
+      "iteration": 18,
+      "version": 256,
+      "retries409": 0,
+      "latencyMs": 34.505228000000216
+    },
+    {
+      "actor": 4,
+      "iteration": 26,
+      "version": 258,
+      "retries409": 0,
+      "latencyMs": 18.530663000000004
+    },
+    {
+      "actor": 7,
+      "iteration": 37,
+      "version": 259,
+      "retries409": 0,
+      "latencyMs": 18.786970999999994
+    },
+    {
+      "actor": 6,
+      "iteration": 29,
+      "version": 260,
+      "retries409": 0,
+      "latencyMs": 193.5477330000001
+    },
+    {
+      "actor": 0,
+      "iteration": 36,
+      "version": 261,
+      "retries409": 0,
+      "latencyMs": 28.814076000000114
+    },
+    {
+      "actor": 1,
+      "iteration": 42,
+      "version": 262,
+      "retries409": 0,
+      "latencyMs": 69.91027800000006
+    },
+    {
+      "actor": 3,
+      "iteration": 29,
+      "version": 263,
+      "retries409": 0,
+      "latencyMs": 29.350316999999905
+    },
+    {
+      "actor": 5,
+      "iteration": 19,
+      "version": 264,
+      "retries409": 0,
+      "latencyMs": 22.622385000000122
+    },
+    {
+      "actor": 7,
+      "iteration": 38,
+      "version": 265,
+      "retries409": 0,
+      "latencyMs": 21.54109900000003
+    },
+    {
+      "actor": 4,
+      "iteration": 27,
+      "version": 266,
+      "retries409": 0,
+      "latencyMs": 26.47030800000016
+    },
+    {
+      "actor": 0,
+      "iteration": 37,
+      "version": 267,
+      "retries409": 0,
+      "latencyMs": 20.453772999999956
+    },
+    {
+      "actor": 2,
+      "iteration": 38,
+      "version": 268,
+      "retries409": 0,
+      "latencyMs": 33.90704300000016
+    },
+    {
+      "actor": 4,
+      "iteration": 28,
+      "version": 269,
+      "retries409": 0,
+      "latencyMs": 12.492435999999998
+    },
+    {
+      "actor": 5,
+      "iteration": 20,
+      "version": 270,
+      "retries409": 0,
+      "latencyMs": 18.946491999999807
+    },
+    {
+      "actor": 3,
+      "iteration": 30,
+      "version": 271,
+      "retries409": 0,
+      "latencyMs": 21.017106000000013
+    },
+    {
+      "actor": 0,
+      "iteration": 38,
+      "version": 272,
+      "retries409": 0,
+      "latencyMs": 19.714163999999982
+    },
+    {
+      "actor": 4,
+      "iteration": 29,
+      "version": 273,
+      "retries409": 0,
+      "latencyMs": 14.27170799999999
+    },
+    {
+      "actor": 2,
+      "iteration": 39,
+      "version": 274,
+      "retries409": 0,
+      "latencyMs": 20.124405999999908
+    },
+    {
+      "actor": 1,
+      "iteration": 43,
+      "version": 275,
+      "retries409": 0,
+      "latencyMs": 51.59137499999997
+    },
+    {
+      "actor": 5,
+      "iteration": 21,
+      "version": 276,
+      "retries409": 0,
+      "latencyMs": 31.08955900000001
+    },
+    {
+      "actor": 2,
+      "iteration": 40,
+      "version": 277,
+      "retries409": 0,
+      "latencyMs": 29.607616000000007
+    },
+    {
+      "actor": 3,
+      "iteration": 31,
+      "version": 279,
+      "retries409": 0,
+      "latencyMs": 45.699448000000075
+    },
+    {
+      "actor": 0,
+      "iteration": 39,
+      "version": 278,
+      "retries409": 0,
+      "latencyMs": 37.24973099999988
+    },
+    {
+      "actor": 4,
+      "iteration": 30,
+      "version": 280,
+      "retries409": 0,
+      "latencyMs": 46.23480799999993
+    },
+    {
+      "actor": 5,
+      "iteration": 22,
+      "version": 281,
+      "retries409": 0,
+      "latencyMs": 31.223530999999866
+    },
+    {
+      "actor": 6,
+      "iteration": 30,
+      "version": 282,
+      "retries409": 0,
+      "latencyMs": 96.44440299999997
+    },
+    {
+      "actor": 4,
+      "iteration": 31,
+      "version": 283,
+      "retries409": 0,
+      "latencyMs": 11.495736999999963
+    },
+    {
+      "actor": 2,
+      "iteration": 41,
+      "version": 284,
+      "retries409": 0,
+      "latencyMs": 30.266644000000042
+    },
+    {
+      "actor": 5,
+      "iteration": 23,
+      "version": 285,
+      "retries409": 0,
+      "latencyMs": 11.857144999999946
+    },
+    {
+      "actor": 6,
+      "iteration": 31,
+      "version": 286,
+      "retries409": 0,
+      "latencyMs": 10.036138000000165
+    },
+    {
+      "actor": 0,
+      "iteration": 40,
+      "version": 287,
+      "retries409": 0,
+      "latencyMs": 33.96603200000004
+    },
+    {
+      "actor": 2,
+      "iteration": 42,
+      "version": 288,
+      "retries409": 0,
+      "latencyMs": 10.775196999999935
+    },
+    {
+      "actor": 5,
+      "iteration": 24,
+      "version": 289,
+      "retries409": 0,
+      "latencyMs": 11.119588000000022
+    },
+    {
+      "actor": 7,
+      "iteration": 39,
+      "version": 290,
+      "retries409": 0,
+      "latencyMs": 101.09011299999997
+    },
+    {
+      "actor": 3,
+      "iteration": 32,
+      "version": 291,
+      "retries409": 0,
+      "latencyMs": 43.334719999999834
+    },
+    {
+      "actor": 0,
+      "iteration": 41,
+      "version": 292,
+      "retries409": 0,
+      "latencyMs": 12.784177
+    },
+    {
+      "actor": 7,
+      "iteration": 40,
+      "version": 293,
+      "retries409": 0,
+      "latencyMs": 12.011928000000125
+    },
+    {
+      "actor": 3,
+      "iteration": 33,
+      "version": 294,
+      "retries409": 0,
+      "latencyMs": 9.97295199999985
+    },
+    {
+      "actor": 6,
+      "iteration": 32,
+      "version": 295,
+      "retries409": 0,
+      "latencyMs": 28.01256199999989
+    },
+    {
+      "actor": 5,
+      "iteration": 25,
+      "version": 296,
+      "retries409": 0,
+      "latencyMs": 19.896799999999985
+    },
+    {
+      "actor": 4,
+      "iteration": 32,
+      "version": 297,
+      "retries409": 0,
+      "latencyMs": 41.71740199999999
+    },
+    {
+      "actor": 0,
+      "iteration": 42,
+      "version": 298,
+      "retries409": 0,
+      "latencyMs": 20.83903599999985
+    },
+    {
+      "actor": 3,
+      "iteration": 34,
+      "version": 299,
+      "retries409": 0,
+      "latencyMs": 15.126751000000013
+    },
+    {
+      "actor": 5,
+      "iteration": 26,
+      "version": 301,
+      "retries409": 0,
+      "latencyMs": 16.49084599999992
+    },
+    {
+      "actor": 2,
+      "iteration": 43,
+      "version": 300,
+      "retries409": 0,
+      "latencyMs": 39.160572999999886
+    },
+    {
+      "actor": 6,
+      "iteration": 33,
+      "version": 302,
+      "retries409": 0,
+      "latencyMs": 19.917511999999988
+    },
+    {
+      "actor": 3,
+      "iteration": 35,
+      "version": 303,
+      "retries409": 0,
+      "latencyMs": 8.963345000000118
+    },
+    {
+      "actor": 4,
+      "iteration": 33,
+      "version": 304,
+      "retries409": 0,
+      "latencyMs": 18.454858999999942
+    },
+    {
+      "actor": 0,
+      "iteration": 43,
+      "version": 305,
+      "retries409": 0,
+      "latencyMs": 16.083630000000085
+    },
+    {
+      "actor": 6,
+      "iteration": 34,
+      "version": 306,
+      "retries409": 0,
+      "latencyMs": 12.003105000000005
+    },
+    {
+      "actor": 2,
+      "iteration": 44,
+      "version": 307,
+      "retries409": 0,
+      "latencyMs": 14.393622999999934
+    },
+    {
+      "actor": 3,
+      "iteration": 36,
+      "version": 308,
+      "retries409": 0,
+      "latencyMs": 15.870106999999962
+    },
+    {
+      "actor": 4,
+      "iteration": 34,
+      "version": 309,
+      "retries409": 0,
+      "latencyMs": 17.7939879999999
+    },
+    {
+      "actor": 0,
+      "iteration": 44,
+      "version": 310,
+      "retries409": 0,
+      "latencyMs": 17.010381999999936
+    },
+    {
+      "actor": 2,
+      "iteration": 45,
+      "version": 311,
+      "retries409": 0,
+      "latencyMs": 12.085888999999952
+    },
+    {
+      "actor": 6,
+      "iteration": 35,
+      "version": 312,
+      "retries409": 0,
+      "latencyMs": 13.392857000000049
+    },
+    {
+      "actor": 5,
+      "iteration": 27,
+      "version": 313,
+      "retries409": 0,
+      "latencyMs": 31.113395000000082
+    },
+    {
+      "actor": 4,
+      "iteration": 35,
+      "version": 314,
+      "retries409": 0,
+      "latencyMs": 9.535370000000057
+    },
+    {
+      "actor": 5,
+      "iteration": 28,
+      "version": 315,
+      "retries409": 0,
+      "latencyMs": 6.254435000000058
+    },
+    {
+      "actor": 2,
+      "iteration": 46,
+      "version": 316,
+      "retries409": 0,
+      "latencyMs": 13.998984999999948
+    },
+    {
+      "actor": 6,
+      "iteration": 36,
+      "version": 317,
+      "retries409": 0,
+      "latencyMs": 17.585894000000053
+    },
+    {
+      "actor": 2,
+      "iteration": 47,
+      "version": 318,
+      "retries409": 0,
+      "latencyMs": 6.816575000000057
+    },
+    {
+      "actor": 4,
+      "iteration": 36,
+      "version": 319,
+      "retries409": 0,
+      "latencyMs": 14.085195000000112
+    },
+    {
+      "actor": 6,
+      "iteration": 37,
+      "version": 320,
+      "retries409": 0,
+      "latencyMs": 6.211860999999999
+    },
+    {
+      "actor": 2,
+      "iteration": 48,
+      "version": 321,
+      "retries409": 0,
+      "latencyMs": 7.161018000000013
+    },
+    {
+      "actor": 4,
+      "iteration": 37,
+      "version": 322,
+      "retries409": 0,
+      "latencyMs": 7.783398999999918
+    },
+    {
+      "actor": 7,
+      "iteration": 41,
+      "version": 323,
+      "retries409": 0,
+      "latencyMs": 83.32673199999999
+    },
+    {
+      "actor": 2,
+      "iteration": 49,
+      "version": 324,
+      "retries409": 0,
+      "latencyMs": 6.362447999999858
+    },
+    {
+      "actor": 6,
+      "iteration": 38,
+      "version": 325,
+      "retries409": 0,
+      "latencyMs": 11.51842099999999
+    },
+    {
+      "actor": 7,
+      "iteration": 42,
+      "version": 326,
+      "retries409": 0,
+      "latencyMs": 6.7529890000000705
+    },
+    {
+      "actor": 0,
+      "iteration": 45,
+      "version": 328,
+      "retries409": 0,
+      "latencyMs": 43.07758100000001
+    },
+    {
+      "actor": 4,
+      "iteration": 38,
+      "version": 327,
+      "retries409": 0,
+      "latencyMs": 12.141575000000103
+    },
+    {
+      "actor": 6,
+      "iteration": 39,
+      "version": 329,
+      "retries409": 0,
+      "latencyMs": 9.901413999999932
+    },
+    {
+      "actor": 5,
+      "iteration": 29,
+      "version": 330,
+      "retries409": 0,
+      "latencyMs": 37.226676
+    },
+    {
+      "actor": 4,
+      "iteration": 39,
+      "version": 331,
+      "retries409": 0,
+      "latencyMs": 7.800214000000096
+    },
+    {
+      "actor": 6,
+      "iteration": 40,
+      "version": 332,
+      "retries409": 0,
+      "latencyMs": 7.850549999999885
+    },
+    {
+      "actor": 0,
+      "iteration": 46,
+      "version": 333,
+      "retries409": 0,
+      "latencyMs": 14.404448999999886
+    },
+    {
+      "actor": 4,
+      "iteration": 40,
+      "version": 334,
+      "retries409": 0,
+      "latencyMs": 7.69400399999995
+    },
+    {
+      "actor": 3,
+      "iteration": 37,
+      "version": 335,
+      "retries409": 0,
+      "latencyMs": 70.1327839999999
+    },
+    {
+      "actor": 6,
+      "iteration": 41,
+      "version": 336,
+      "retries409": 0,
+      "latencyMs": 9.382059000000027
+    },
+    {
+      "actor": 5,
+      "iteration": 30,
+      "version": 337,
+      "retries409": 0,
+      "latencyMs": 19.067755999999918
+    },
+    {
+      "actor": 7,
+      "iteration": 43,
+      "version": 338,
+      "retries409": 0,
+      "latencyMs": 28.746673999999985
+    },
+    {
+      "actor": 6,
+      "iteration": 42,
+      "version": 339,
+      "retries409": 0,
+      "latencyMs": 7.737740000000031
+    },
+    {
+      "actor": 4,
+      "iteration": 41,
+      "version": 340,
+      "retries409": 0,
+      "latencyMs": 14.929433000000017
+    },
+    {
+      "actor": 5,
+      "iteration": 31,
+      "version": 341,
+      "retries409": 0,
+      "latencyMs": 8.311136999999917
+    },
+    {
+      "actor": 6,
+      "iteration": 43,
+      "version": 342,
+      "retries409": 0,
+      "latencyMs": 7.354718999999932
+    },
+    {
+      "actor": 3,
+      "iteration": 38,
+      "version": 343,
+      "retries409": 0,
+      "latencyMs": 18.251950999999963
+    },
+    {
+      "actor": 7,
+      "iteration": 44,
+      "version": 344,
+      "retries409": 0,
+      "latencyMs": 15.682843000000048
+    },
+    {
+      "actor": 0,
+      "iteration": 47,
+      "version": 345,
+      "retries409": 0,
+      "latencyMs": 27.331472000000076
+    },
+    {
+      "actor": 3,
+      "iteration": 39,
+      "version": 346,
+      "retries409": 0,
+      "latencyMs": 6.947904999999992
+    },
+    {
+      "actor": 6,
+      "iteration": 44,
+      "version": 347,
+      "retries409": 0,
+      "latencyMs": 15.592576999999892
+    },
+    {
+      "actor": 7,
+      "iteration": 45,
+      "version": 348,
+      "retries409": 0,
+      "latencyMs": 26.971136000000115
+    },
+    {
+      "actor": 5,
+      "iteration": 32,
+      "version": 349,
+      "retries409": 0,
+      "latencyMs": 35.71462799999995
+    },
+    {
+      "actor": 0,
+      "iteration": 48,
+      "version": 350,
+      "retries409": 0,
+      "latencyMs": 38.94479700000011
+    },
+    {
+      "actor": 4,
+      "iteration": 42,
+      "version": 351,
+      "retries409": 0,
+      "latencyMs": 58.177192000000105
+    },
+    {
+      "actor": 6,
+      "iteration": 45,
+      "version": 352,
+      "retries409": 0,
+      "latencyMs": 45.71610399999986
+    },
+    {
+      "actor": 3,
+      "iteration": 40,
+      "version": 353,
+      "retries409": 0,
+      "latencyMs": 53.960601
+    },
+    {
+      "actor": 0,
+      "iteration": 49,
+      "version": 354,
+      "retries409": 0,
+      "latencyMs": 17.60032500000011
+    },
+    {
+      "actor": 5,
+      "iteration": 33,
+      "version": 355,
+      "retries409": 0,
+      "latencyMs": 33.95989400000008
+    },
+    {
+      "actor": 4,
+      "iteration": 43,
+      "version": 356,
+      "retries409": 0,
+      "latencyMs": 18.49224499999991
+    },
+    {
+      "actor": 6,
+      "iteration": 46,
+      "version": 357,
+      "retries409": 0,
+      "latencyMs": 11.694297000000006
+    },
+    {
+      "actor": 7,
+      "iteration": 46,
+      "version": 358,
+      "retries409": 0,
+      "latencyMs": 42.204841000000215
+    },
+    {
+      "actor": 3,
+      "iteration": 41,
+      "version": 359,
+      "retries409": 0,
+      "latencyMs": 16.87875299999996
+    },
+    {
+      "actor": 4,
+      "iteration": 44,
+      "version": 360,
+      "retries409": 0,
+      "latencyMs": 9.419865999999956
+    },
+    {
+      "actor": 5,
+      "iteration": 34,
+      "version": 361,
+      "retries409": 0,
+      "latencyMs": 18.548770000000104
+    },
+    {
+      "actor": 3,
+      "iteration": 42,
+      "version": 363,
+      "retries409": 0,
+      "latencyMs": 13.370224000000007
+    },
+    {
+      "actor": 1,
+      "iteration": 44,
+      "version": 362,
+      "retries409": 0,
+      "latencyMs": 292.38019800000006
+    },
+    {
+      "actor": 6,
+      "iteration": 47,
+      "version": 364,
+      "retries409": 0,
+      "latencyMs": 23.110824000000093
+    },
+    {
+      "actor": 5,
+      "iteration": 35,
+      "version": 365,
+      "retries409": 0,
+      "latencyMs": 10.717118000000028
+    },
+    {
+      "actor": 4,
+      "iteration": 45,
+      "version": 366,
+      "retries409": 0,
+      "latencyMs": 23.56791599999997
+    },
+    {
+      "actor": 3,
+      "iteration": 43,
+      "version": 367,
+      "retries409": 0,
+      "latencyMs": 12.54173999999989
+    },
+    {
+      "actor": 5,
+      "iteration": 36,
+      "version": 368,
+      "retries409": 0,
+      "latencyMs": 10.073143999999957
+    },
+    {
+      "actor": 1,
+      "iteration": 45,
+      "version": 369,
+      "retries409": 0,
+      "latencyMs": 14.999209000000064
+    },
+    {
+      "actor": 6,
+      "iteration": 48,
+      "version": 370,
+      "retries409": 0,
+      "latencyMs": 15.228856999999834
+    },
+    {
+      "actor": 4,
+      "iteration": 46,
+      "version": 371,
+      "retries409": 0,
+      "latencyMs": 11.009471000000076
+    },
+    {
+      "actor": 1,
+      "iteration": 46,
+      "version": 372,
+      "retries409": 0,
+      "latencyMs": 8.46197600000005
+    },
+    {
+      "actor": 3,
+      "iteration": 44,
+      "version": 373,
+      "retries409": 0,
+      "latencyMs": 15.332642999999962
+    },
+    {
+      "actor": 5,
+      "iteration": 37,
+      "version": 374,
+      "retries409": 0,
+      "latencyMs": 16.083689999999933
+    },
+    {
+      "actor": 4,
+      "iteration": 47,
+      "version": 375,
+      "retries409": 0,
+      "latencyMs": 12.374315999999908
+    },
+    {
+      "actor": 3,
+      "iteration": 45,
+      "version": 376,
+      "retries409": 0,
+      "latencyMs": 9.328998000000183
+    },
+    {
+      "actor": 5,
+      "iteration": 38,
+      "version": 377,
+      "retries409": 0,
+      "latencyMs": 11.770753000000013
+    },
+    {
+      "actor": 1,
+      "iteration": 47,
+      "version": 378,
+      "retries409": 0,
+      "latencyMs": 22.867807000000084
+    },
+    {
+      "actor": 6,
+      "iteration": 49,
+      "version": 379,
+      "retries409": 0,
+      "latencyMs": 33.669402999999875
+    },
+    {
+      "actor": 5,
+      "iteration": 39,
+      "version": 380,
+      "retries409": 0,
+      "latencyMs": 16.09687000000008
+    },
+    {
+      "actor": 4,
+      "iteration": 48,
+      "version": 381,
+      "retries409": 0,
+      "latencyMs": 23.796752999999853
+    },
+    {
+      "actor": 1,
+      "iteration": 48,
+      "version": 382,
+      "retries409": 0,
+      "latencyMs": 16.76060499999994
+    },
+    {
+      "actor": 3,
+      "iteration": 46,
+      "version": 383,
+      "retries409": 0,
+      "latencyMs": 32.8074180000001
+    },
+    {
+      "actor": 1,
+      "iteration": 49,
+      "version": 384,
+      "retries409": 0,
+      "latencyMs": 9.323558999999932
+    },
+    {
+      "actor": 4,
+      "iteration": 49,
+      "version": 385,
+      "retries409": 0,
+      "latencyMs": 13.954447999999957
+    },
+    {
+      "actor": 5,
+      "iteration": 40,
+      "version": 386,
+      "retries409": 0,
+      "latencyMs": 18.511604000000034
+    },
+    {
+      "actor": 7,
+      "iteration": 47,
+      "version": 387,
+      "retries409": 0,
+      "latencyMs": 95.60663399999999
+    },
+    {
+      "actor": 3,
+      "iteration": 47,
+      "version": 388,
+      "retries409": 0,
+      "latencyMs": 8.990715999999793
+    },
+    {
+      "actor": 5,
+      "iteration": 41,
+      "version": 389,
+      "retries409": 0,
+      "latencyMs": 10.34309200000007
+    },
+    {
+      "actor": 7,
+      "iteration": 48,
+      "version": 390,
+      "retries409": 0,
+      "latencyMs": 9.866862000000083
+    },
+    {
+      "actor": 3,
+      "iteration": 48,
+      "version": 391,
+      "retries409": 0,
+      "latencyMs": 11.074950000000172
+    },
+    {
+      "actor": 7,
+      "iteration": 49,
+      "version": 392,
+      "retries409": 0,
+      "latencyMs": 8.497530000000097
+    },
+    {
+      "actor": 3,
+      "iteration": 49,
+      "version": 393,
+      "retries409": 0,
+      "latencyMs": 6.334496999999828
+    },
+    {
+      "actor": 5,
+      "iteration": 42,
+      "version": 394,
+      "retries409": 0,
+      "latencyMs": 12.768674000000146
+    },
+    {
+      "actor": 5,
+      "iteration": 43,
+      "version": 395,
+      "retries409": 0,
+      "latencyMs": 2.8373240000000806
+    },
+    {
+      "actor": 5,
+      "iteration": 44,
+      "version": 396,
+      "retries409": 0,
+      "latencyMs": 4.188237999999956
+    },
+    {
+      "actor": 5,
+      "iteration": 45,
+      "version": 397,
+      "retries409": 0,
+      "latencyMs": 2.575657999999976
+    },
+    {
+      "actor": 5,
+      "iteration": 46,
+      "version": 398,
+      "retries409": 0,
+      "latencyMs": 2.7017379999999775
+    },
+    {
+      "actor": 5,
+      "iteration": 47,
+      "version": 399,
+      "retries409": 0,
+      "latencyMs": 2.7435219999999845
+    },
+    {
+      "actor": 5,
+      "iteration": 48,
+      "version": 400,
+      "retries409": 0,
+      "latencyMs": 3.002435000000105
+    },
+    {
+      "actor": 5,
+      "iteration": 49,
+      "version": 401,
+      "retries409": 0,
+      "latencyMs": 4.150521000000026
+    }
+  ]
+}
