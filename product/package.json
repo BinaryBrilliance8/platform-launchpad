@@ -1,0 +1,7 @@
+{
+  "name":"overlap","version":"1.0.0","private":true,"type":"module",
+  "engines":{"node":">=22"},
+  "scripts":{"dev":"next dev","build":"next build --webpack","start":"next start","check":"tsc --noEmit","test":"node --import tsx --test tests/*.test.ts","verify":"node tests/live.mjs","bench":"node tests/load.mjs","worker":"node scripts/worker.mjs"},
+  "dependencies":{"next":"16.5.1","react":"19.3.1","react-dom":"19.3.1","lucide-react":"1.91.0","pg":"^8.16.0","redis":"^5.8.0"},
+  "devDependencies":{"@types/node":"^24.5.0","@types/react":"^19.2.0","@types/react-dom":"^19.2.0","@types/pg":"^8.15.0","esbuild":"^0.27.0","tsx":"^4.20.0","typescript":"~5.9.3"}
+}

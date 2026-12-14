@@ -42,11 +42,40 @@ jobs:
           persist-credentials: false
       - run: docker compose up --build --wait --scale worker=2
       - run: sh proof/example.sh
+      - run: mkdir -p results && rm -f results/benchmark.json results/tests.log
       - run: JOBS=1000 docker compose --profile proof run --build --rm verify
       - if: always()
         run: docker compose down --volumes
-      - if: always()
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: flowline-proof
           path: workflow/results/
+  product:
+    defaults:
+      run:
+        working-directory: product
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: docker compose up --build --wait
+      - run: node tests/live.mjs
+      - run: BENCH_ENV="GitHub Actions ubuntu-latest, Docker Next standalone + PostgreSQL 16 + Redis 7.4" node tests/load.mjs
+      - run: node tests/check.mjs
+      - name: Verify Redis outage fallback
+        run: |
+          docker compose stop cache
+          node tests/outage.mjs
+      - if: failure()
+        run: docker compose logs --tail 80
+      - if: always()
+        run: docker compose down --volumes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: overlap-proof
+          path: product/results/benchmark.json

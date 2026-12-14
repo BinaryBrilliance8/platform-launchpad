@@ -1,0 +1,45 @@
+name: overlap
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: overlap
+      POSTGRES_PASSWORD: local-dev-overlap
+      POSTGRES_DB: overlap
+    volumes:
+      - polls:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-polls.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U overlap -d overlap"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+  cache:
+    image: redis:7.4-alpine
+    command: ["redis-server","--save","","--appendonly","no","--maxmemory","64mb"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  web:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgres://overlap:local-dev-overlap@db:5432/overlap?sslmode=disable
+      REDIS_URL: redis://cache:6379
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    mem_limit: 512m
+    ports: ["127.0.0.1:3099:3000"]
+volumes:
+  polls:

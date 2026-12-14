@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.openai
+.env*
+*.tsbuildinfo
+dist
+results
+*.log

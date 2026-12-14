@@ -1,0 +1,31 @@
+name: Overlap
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: docker compose up --build --wait
+      - run: node tests/live.mjs
+      - run: BENCH_ENV="GitHub Actions ubuntu-latest, Docker Next standalone + PostgreSQL 16 + Redis 7.4" node tests/load.mjs
+      - run: node tests/check.mjs
+      - name: Verify Redis outage fallback
+        run: |
+          docker compose stop cache
+          node tests/outage.mjs
+      - if: failure()
+        run: docker compose logs --tail 80
+      - if: always()
+        run: docker compose down --volumes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: overlap-proof
+          path: results/benchmark.json
