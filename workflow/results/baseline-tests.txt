@@ -1,0 +1,18 @@
+=== RUN   TestStrictEncoding
+--- PASS: TestStrictEncoding (0.00s)
+=== RUN   TestOps
+--- PASS: TestOps (0.00s)
+=== RUN   TestAuthAndLimit
+--- PASS: TestAuthAndLimit (0.00s)
+=== RUN   TestConcurrentIdempotency
+--- PASS: TestConcurrentIdempotency (0.23s)
+=== RUN   TestExclusiveClaimsAndChaining
+--- PASS: TestExclusiveClaimsAndChaining (0.40s)
+=== RUN   TestStaleFencesAndExhaustedCrash
+--- PASS: TestStaleFencesAndExhaustedCrash (0.09s)
+=== RUN   TestBackoffAndDLQ
+--- PASS: TestBackoffAndDLQ (0.06s)
+=== RUN   TestJoinWhileProducerHoldsLocks
+--- PASS: TestJoinWhileProducerHoldsLocks (0.08s)
+PASS
+ok  	flowline	1.883s

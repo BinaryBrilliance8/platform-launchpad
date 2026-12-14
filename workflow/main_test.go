@@ -251,3 +251,42 @@ func TestJoinWhileProducerHoldsLocks(t *testing.T) {
 	must(t, err)
 	joined.db.Close()
 }
+
+func TestReclaimPriorityAndLockedHead(t *testing.T) {
+	s := testStore(t)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	plan := Plan{"x", []Spec{{"trim", 0}}}
+	old, _, err := s.Submit(ctx, "old", plan)
+	must(t, err)
+	_, err = s.Claim(ctx, "crashed")
+	must(t, err)
+	ready, _, err := s.Submit(ctx, "ready", plan)
+	must(t, err)
+	_, _, err = s.Submit(ctx, "spare", plan)
+	must(t, err)
+	_, err = s.db.Exec(ctx, "UPDATE steps SET expires_at=clock_timestamp()-interval '1 second' WHERE workflow_id=$1", old)
+	must(t, err)
+	// Lock from an independent connection must not block fresh work.
+	tx, err := s.db.Begin(ctx)
+	must(t, err)
+	defer tx.Rollback(context.Background())
+	_, err = tx.Exec(ctx, "SELECT 1 FROM steps WHERE workflow_id=$1 FOR UPDATE", old)
+	must(t, err)
+	l, err := s.Claim(ctx, "a")
+	must(t, err)
+	if l.Workflow != ready {
+		t.Fatalf("expected unlocked ready step, got %+v", l)
+	}
+	must(t, tx.Rollback(ctx))
+	recovered, err := s.Claim(ctx, "b")
+	must(t, err)
+	if recovered.Workflow != old || recovered.Generation != 2 {
+		t.Fatalf("expected expired first, got %+v", recovered)
+	}
+	var remaining int
+	must(t, s.db.QueryRow(ctx, "SELECT count(*) FROM steps WHERE state='ready'").Scan(&remaining))
+	if remaining != 1 {
+		t.Fatal("one claim must not acquire both rows")
+	}
+}

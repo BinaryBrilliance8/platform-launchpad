@@ -147,12 +147,19 @@ func (s *Store) Submit(ctx context.Context, key string, p Plan) (id int64, fresh
 func (s *Store) Claim(ctx context.Context, owner string) (Lease, error) {
 	var l Lease
 	l.Owner = owner
-	err := s.db.QueryRow(ctx, `WITH next AS (
+	err := s.db.QueryRow(ctx, `WITH expired AS MATERIALIZED (
    SELECT workflow_id,seq,state,expires_at FROM steps
-   WHERE (state='ready' AND available_at<=statement_timestamp())
-      OR (state='leased' AND expires_at<=statement_timestamp() AND attempts<$3)
-   ORDER BY (state='leased') DESC, COALESCE(expires_at,available_at), workflow_id,seq
+   WHERE state='leased' AND expires_at<=statement_timestamp() AND attempts<$3
+   ORDER BY expires_at,workflow_id,seq
    LIMIT 1 FOR UPDATE SKIP LOCKED
+ ), ready AS MATERIALIZED (
+   SELECT workflow_id,seq,state,expires_at FROM steps
+   WHERE state='ready' AND available_at<=statement_timestamp()
+     AND NOT EXISTS (SELECT 1 FROM expired)
+   ORDER BY available_at,workflow_id,seq
+   LIMIT 1 FOR UPDATE SKIP LOCKED
+ ), next AS (
+   SELECT * FROM expired UNION ALL SELECT * FROM ready
  ), taken AS (
    UPDATE steps s SET state='leased', owner=$1, expires_at=clock_timestamp()+$2::bigint*interval '1 millisecond',
        generation=s.generation+1, attempts=s.attempts+1,
