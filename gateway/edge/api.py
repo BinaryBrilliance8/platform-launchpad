@@ -79,7 +79,8 @@ async def lines(response):
                 yield line[5:].strip()
             elif line and not line.startswith((b":", b"event:", b"id:")):
                 raise ValueError("unexpected provider event")
-    raise ValueError("incomplete stream")
+    if pending.strip():
+        raise ValueError("unterminated SSE line")
 
 
 async def chunks(response, model):
@@ -89,10 +90,16 @@ async def chunks(response, model):
     if response.status_code != 200 or "text/event-stream" not in response.headers.get("content-type", ""):
         raise ValueError("retryable provider failure")
     terminal = False
-    async for raw in lines(response):
+    events = lines(response)
+    async for raw in events:
         if raw == b"[DONE]":
             if not terminal:
                 raise ValueError("missing finish reason")
+            # Reading the SSE marker alone leaves the HTTP chunk terminator
+            # pending. Drain to EOF so httpx can safely reuse the connection.
+            async with asyncio.timeout(.25):
+                if await anext(events, None) is not None:
+                    raise ValueError("data after stream terminator")
             return
         item = json.loads(raw, object_pairs_hook=strict, parse_constant=reject)
         if not isinstance(item, dict) or "error" in item:
@@ -126,6 +133,7 @@ async def chunks(response, model):
             raise ValueError("empty event")
         item["model"] = model
         yield (encode(item), text, usage, terminal)
+    raise ValueError("incomplete stream")
 
 
 async def embedding(http, cfg, text):
@@ -337,6 +345,8 @@ def create(cfg=None, store=None, transport=None):
     async def lifespan(app):
         headers = {"Authorization": "Bearer " + cfg.provider_key} if cfg.provider_key else {}
         async with httpx.AsyncClient(headers=headers, transport=transport, trust_env=False,
+                                     limits=httpx.Limits(max_connections=cfg.max_inflight,
+                                                         max_keepalive_connections=cfg.max_inflight),
                                      timeout=httpx.Timeout(12, connect=3), follow_redirects=False) as http:
             app.state.services = cfg, http, storage, metrics, breakers
             try:

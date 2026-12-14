@@ -121,3 +121,14 @@ class LifetimeTests(unittest.IsolatedAsyncioTestCase):
                                             headers={"Authorization":"Bearer "+KEY}),2)
         self.assertEqual(reply.status_code,503)
         self.assertEqual(calls,["fixture-small","fixture-small"])
+
+
+class EndOfStreamTests(unittest.IsolatedAsyncioTestCase):
+    async def test_termination_requires_http_eof_and_no_following_data(self):
+        from edge.api import chunks
+        prefix = b'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\n'
+        for suffix in [b'', b'data: [DONE]\n\ndata: {}\n\n', b'data: [DONE]\n\ngarbage']:
+            response = httpx.Response(200, headers={"content-type":"text/event-stream"},
+                                      content=prefix + suffix)
+            with self.assertRaises(ValueError):
+                _ = [part async for part in chunks(response, "fixture-small")]
