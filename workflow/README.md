@@ -4,6 +4,8 @@ Submit a chain of text transformations over HTTP. Independent Go workers use Pos
 
 **Guarantee** — execution can repeat. A successful workflow commits one terminal receipt in PostgreSQL. The included handlers have no external effects. See [DESIGN.md](DESIGN.md) for transaction boundaries, recovery and trade-offs.
 
+[Compare both measured claim paths and the initial failure](BENCHMARK.md).
+
 ## Start two workers
 
 Use Docker Compose v2, a POSIX shell and curl. Run from this directory. The Compose defaults are for loopback development.

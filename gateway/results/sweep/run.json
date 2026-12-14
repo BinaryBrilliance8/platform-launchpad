@@ -1,0 +1,21 @@
+{
+  "os": "Darwin",
+  "arch": "arm64",
+  "python": "3.14.3",
+  "k6": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, darwin/arm64)",
+  "window_s": 20,
+  "cache": "off",
+  "source_sha256": {
+    "sweep.py": "d9a536a958945ba4314999763ef4b999aedda96628dc506f71cd7a2bf9d4fe32",
+    "bench/steady.js": "d6c27c0e47663d22f71f7df0782b0d6e6803fcb1588dbff6f03d0819351387c1",
+    "requirements.txt": "13835c8e1ad2f2d623387899dff2d390b70978dfb12ee25aaae4e73296257d26",
+    "edge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "edge/api.py": "5e37422f379fa73510dc0b3a88e236d62aa9b86f31b3c4323164b1352f354ebe",
+    "edge/policy.py": "09114b484beee43ccc0f9ea4b54d18c2ae4ab3c95593351e216cb5245132fa22",
+    "edge/store.py": "fbaa0b69ecb0cff8969440f27fc0bfe931fdd881d552578e567318fa159864c7",
+    "proof/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof/fixture.py": "fd1f86ef353bbe3ea71012ea48bee6b350bc68f7df50d022576d960cafdd3556",
+    "proof/live.py": "93fcfcaff44318fab85bc14186b449ab0ebcdf07ead0993da2ff971bcd5c46cf"
+  },
+  "status": "passed"
+}

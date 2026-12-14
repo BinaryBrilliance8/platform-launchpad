@@ -7,6 +7,8 @@ repeatable tests without a paid API key or GPU.
 
 ## Measurements
 
+[Seven steady loads](SWEEP.md) reached 1,047.02 requests/s at 8 virtual users. HTTP p99 was 10.66 ms there and 510.66 ms at 64 users. The table below covers separate shorter trials.
+
 | Test | Requests/s | Full response p99 |
 |---|---:|---:|
 | Direct fixture, 16 clients | 1,575.46 | 11.786 ms |
